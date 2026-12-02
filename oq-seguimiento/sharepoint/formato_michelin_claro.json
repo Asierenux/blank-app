@@ -137,7 +137,7 @@
            "color": "#98A2B3",
            "margin-right": "4px"
           },
-          "txtContent": "Prep"
+          "txtContent": "Preparación"
          },
          {
           "elmType": "span",
@@ -162,7 +162,7 @@
            "color": "#98A2B3",
            "margin-right": "4px"
           },
-          "txtContent": "Conf"
+          "txtContent": "Confección"
          },
          {
           "elmType": "span",
@@ -187,7 +187,7 @@
            "color": "#98A2B3",
            "margin-right": "4px"
           },
-          "txtContent": "Term"
+          "txtContent": "Terminación"
          },
          {
           "elmType": "span",
