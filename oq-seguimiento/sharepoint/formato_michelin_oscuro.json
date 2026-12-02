@@ -43,7 +43,7 @@
    "width": "960px",
    "box-sizing": "border-box",
    "background-color": "=if([$field_26]=='Éxito' || [$SEGUIDO]==true,'#102A2B',if([$field_26]=='No éxito' || ([$field_26]!='Éxito' && [$field_26]!='Parcial' && [$field_26]!='No éxito' && [$field_26]!='Anulada' && [$SEGUIDO]!=true && Number([$field_6])+86400000<Number(@now)),'#341A22','#101D38'))",
-   "border": "1px solid #D0D5DD",
+   "border": "1px solid #2A3F66",
    "border-left": "='5px solid ' + if(indexOf([$field_10],'OCT1')>=0,'#5B93E8',if(indexOf([$field_10],'OCT3')>=0,'#A98BF0',if(indexOf([$field_10],'OCT2')>=0,'#33D4B0',if(indexOf([$field_10],'EXT')>=0,'#FFB545','#7E90AC'))))",
    "border-radius": "8px",
    "padding": "14px 18px",
@@ -240,7 +240,7 @@
        "margin-top": "8px",
        "padding": "5px 10px",
        "background-color": "#0A1730",
-       "border-left": "3px solid #3B6FD8",
+       "border-left": "3px solid #5B93E8",
        "border-radius": "4px",
        "font-size": "12px",
        "color": "#C9D6EA"
