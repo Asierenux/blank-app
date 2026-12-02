@@ -6,12 +6,23 @@
   "headerFormatter": {
    "elmType": "div",
    "style": {
-    "padding": "12px 0 4px 0",
-    "font-size": "16px",
-    "font-weight": "600",
+    "padding": "18px 0 6px 0",
+    "font-size": "18px",
+    "font-weight": "700",
     "color": "#14213D"
    },
    "children": [
+    {
+     "elmType": "span",
+     "attributes": {
+      "iconName": "Calendar"
+     },
+     "style": {
+      "font-size": "16px",
+      "margin-right": "8px",
+      "color": "#2456D6"
+     }
+    },
     {
      "elmType": "span",
      "txtContent": "=@group.fieldData.displayValue"
@@ -21,10 +32,11 @@
      "style": {
       "margin-left": "10px",
       "font-size": "12px",
-      "color": "#4A5568",
-      "background-color": "#E7ECF5",
-      "border-radius": "10px",
-      "padding": "1px 8px"
+      "font-weight": "700",
+      "color": "#FFFFFF",
+      "background-color": "#14213D",
+      "border-radius": "12px",
+      "padding": "2px 10px"
      },
      "txtContent": "=@group.count + ' OQ'"
     }
@@ -37,38 +49,44 @@
    "action": "defaultClick"
   },
   "style": {
-   "padding": "8px 12px",
-   "margin": "4px 0",
-   "background-color": "#FFFFFF",
+   "display": "block",
+   "margin": "6px 0 10px 0",
+   "border-radius": "12px",
+   "overflow": "hidden",
    "border": "1px solid #DDE2EA",
-   "border-left": "='6px solid ' + if(indexOf([$field_10],'OCT1')>=0,'#2456D6',if(indexOf([$field_10],'OCT3')>=0,'#7440C4',if(indexOf([$field_10],'OCT2')>=0,'#0B7A6B',if(indexOf([$field_10],'EXT')>=0,'#B05A00','#7B8798'))))",
-   "border-radius": "8px",
-   "display": "block"
+   "border-left": "='8px solid ' + if(indexOf([$field_10],'OCT1')>=0,'#2456D6',if(indexOf([$field_10],'OCT3')>=0,'#7440C4',if(indexOf([$field_10],'OCT2')>=0,'#0B7A6B',if(indexOf([$field_10],'EXT')>=0,'#B05A00','#7B8798'))))",
+   "box-shadow": "0 1px 4px rgba(20,33,61,0.12)",
+   "background-color": "=if([$field_26]!='Éxito' && [$field_26]!='Parcial' && [$field_26]!='No éxito' && [$field_26]!='Anulada' && [$SEGUIDO]!=true && Number([$field_6])+86400000<Number(@now),'#FFF6F5','#FFFFFF')"
   },
   "children": [
    {
     "elmType": "div",
+    "style": {
+     "display": "block",
+     "padding": "8px 14px",
+     "background-color": "=if(indexOf([$field_10],'OCT1')>=0,'#E8EEFC',if(indexOf([$field_10],'OCT3')>=0,'#F1EAFB',if(indexOf([$field_10],'OCT2')>=0,'#E2F3EF',if(indexOf([$field_10],'EXT')>=0,'#FBEEDF','#EEF0F3'))))"
+    },
     "children": [
      {
       "elmType": "span",
       "style": {
-       "font-size": "15px",
-       "font-weight": "700",
+       "font-size": "17px",
+       "font-weight": "800",
        "color": "#14213D",
-       "margin-right": "10px"
+       "margin-right": "12px"
       },
       "txtContent": "[$field_1]"
      },
      {
       "elmType": "span",
       "style": {
-       "padding": "1px 8px",
-       "margin-right": "8px",
+       "display": "inline-block",
        "font-size": "12px",
        "font-weight": "700",
-       "border-radius": "6px",
-       "display": "inline-block",
        "color": "#FFFFFF",
+       "border-radius": "6px",
+       "padding": "2px 10px",
+       "margin-right": "8px",
        "background-color": "=if(indexOf([$field_10],'OCT1')>=0,'#2456D6',if(indexOf([$field_10],'OCT3')>=0,'#7440C4',if(indexOf([$field_10],'OCT2')>=0,'#0B7A6B',if(indexOf([$field_10],'EXT')>=0,'#B05A00','#7B8798'))))"
       },
       "txtContent": "[$field_10]"
@@ -76,92 +94,227 @@
      {
       "elmType": "span",
       "style": {
-       "padding": "1px 8px",
-       "margin-right": "8px",
+       "display": "inline-block",
        "font-size": "12px",
        "font-weight": "700",
-       "border-radius": "6px",
-       "display": "inline-block",
-       "background-color": "=if([$field_26]=='Éxito','#DCF2E7',if([$field_26]=='Parcial','#FBEFD5',if([$field_26]=='No éxito','#FADBD8',if([$field_26]=='Anulada','#ECEEF2',if([$SEGUIDO]==true,'#DCE6FB',if(Number([$field_6])+86400000<Number(@now),'#C0362C','#ECEEF2'))))))",
-       "color": "=if([$field_26]=='Éxito','#0F7A50',if([$field_26]=='Parcial','#8A5A00',if([$field_26]=='No éxito','#B4231A',if([$field_26]=='Anulada','#5B6575',if([$SEGUIDO]==true,'#2456D6',if(Number([$field_6])+86400000<Number(@now),'#FFFFFF','#5B6575'))))))"
+       "border-radius": "12px",
+       "padding": "2px 10px",
+       "background-color": "=if([$field_26]=='Éxito','#0F7A50',if([$field_26]=='Parcial','#D69500',if([$field_26]=='No éxito','#B4231A',if([$field_26]=='Anulada','#8A94A6',if([$SEGUIDO]==true,'#2456D6',if(Number([$field_6])+86400000<Number(@now),'#C0362C','#FFFFFF'))))))",
+       "color": "=if([$field_26]=='Éxito','#FFFFFF',if([$field_26]=='Parcial','#FFFFFF',if([$field_26]=='No éxito','#FFFFFF',if([$field_26]=='Anulada','#FFFFFF',if([$SEGUIDO]==true,'#FFFFFF',if(Number([$field_6])+86400000<Number(@now),'#FFFFFF','#5B6575'))))))",
+       "border": "=if([$field_26]=='Éxito','1px solid #0F7A50',if([$field_26]=='Parcial','1px solid #D69500',if([$field_26]=='No éxito','1px solid #B4231A',if([$field_26]=='Anulada','1px solid #8A94A6',if([$SEGUIDO]==true,'1px solid #2456D6',if(Number([$field_6])+86400000<Number(@now),'1px solid #C0362C','1px solid #C9D0DA'))))))"
       },
-      "txtContent": "=if([$field_26]=='Éxito','★ Éxito',if([$field_26]=='Parcial','◐ Parcial',if([$field_26]=='No éxito','✗ No éxito',if([$field_26]=='Anulada','– Anulada',if([$SEGUIDO]==true,'✓ Seguida',if(Number([$field_6])+86400000<Number(@now),'! Vencida','Pendiente'))))))"
-     },
-     {
-      "elmType": "span",
-      "style": {
-       "font-size": "12px",
-       "color": "#677486"
-      },
-      "txtContent": "=if([$field_20]=='','','Cód. ' + [$field_20])"
-     }
-    ],
-    "style": {
-     "display": "block"
-    }
-   },
-   {
-    "elmType": "div",
-    "style": {
-     "font-size": "14px",
-     "color": "#1C2430",
-     "margin-top": "4px",
-     "display": "block"
-    },
-    "txtContent": "[$field_13]"
-   },
-   {
-    "elmType": "div",
-    "style": {
-     "font-size": "12px",
-     "color": "#677486",
-     "margin-top": "2px",
-     "display": "block"
-    },
-    "txtContent": "=[$field_14] + if([$field_16]=='','',' · ' + [$field_16])"
-   },
-   {
-    "elmType": "div",
-    "style": {
-     "display": "=if([$field_7]=='APROXIMADA','block','none')",
-     "font-size": "12px",
-     "color": "#8A5A00",
-     "margin-top": "3px"
-    },
-    "txtContent": "='≈ Fecha aproximada: ' + [$field_8]"
-   },
-   {
-    "elmType": "div",
-    "style": {
-     "display": "=if((floor((Number([$field_6])+43200000)/86400000)-7*floor(floor((Number([$field_6])+43200000)/86400000)/7))==2 || (floor((Number([$field_6])+43200000)/86400000)-7*floor(floor((Number([$field_6])+43200000)/86400000)/7))==3,'block','none')",
-     "margin-top": "4px"
-    },
-    "children": [
-     {
-      "elmType": "span",
-      "style": {
-       "padding": "1px 8px",
-       "margin-right": "8px",
-       "font-size": "12px",
-       "font-weight": "700",
-       "border-radius": "6px",
-       "display": "inline-block",
-       "color": "#8A5A00",
-       "background-color": "#FBEFD5"
-      },
-      "txtContent": "⚠ Fin de semana · ¿se puede hacer?"
+      "children": [
+       {
+        "elmType": "span",
+        "attributes": {
+         "iconName": "=if([$field_26]=='Éxito','FavoriteStarFill',if([$field_26]=='Parcial','CircleHalfFull',if([$field_26]=='No éxito','ErrorBadge',if([$field_26]=='Anulada','Blocked',if([$SEGUIDO]==true,'CheckMark',if(Number([$field_6])+86400000<Number(@now),'Warning','Clock'))))))"
+        },
+        "style": {
+         "font-size": "11px",
+         "margin-right": "5px"
+        }
+       },
+       {
+        "elmType": "span",
+        "txtContent": "=if([$field_26]=='Éxito','Éxito',if([$field_26]=='Parcial','Parcial',if([$field_26]=='No éxito','No éxito',if([$field_26]=='Anulada','Anulada',if([$SEGUIDO]==true,'Seguida',if(Number([$field_6])+86400000<Number(@now),'Vencida','Pendiente'))))))"
+       }
+      ]
      }
     ]
    },
    {
     "elmType": "div",
     "style": {
-     "display": "=if([$field_27]=='','none','block')",
-     "font-size": "12px",
-     "color": "#4A5568",
-     "margin-top": "4px"
+     "display": "block",
+     "padding": "10px 14px 12px 14px"
     },
-    "txtContent": "='💬 ' + [$field_27]"
+    "children": [
+     {
+      "elmType": "div",
+      "style": {
+       "display": "block",
+       "font-size": "15px",
+       "font-weight": "600",
+       "color": "#14213D",
+       "margin-bottom": "6px"
+      },
+      "txtContent": "[$field_13]"
+     },
+     {
+      "elmType": "div",
+      "style": {
+       "display": "block"
+      },
+      "children": [
+       {
+        "elmType": "span",
+        "style": {
+         "display": "=if([$field_14]=='','none','inline-block')",
+         "margin-right": "16px",
+         "font-size": "12px",
+         "color": "#4A5568"
+        },
+        "children": [
+         {
+          "elmType": "span",
+          "attributes": {
+           "iconName": "Contact"
+          },
+          "style": {
+           "font-size": "12px",
+           "margin-right": "5px",
+           "color": "#677486"
+          }
+         },
+         {
+          "elmType": "span",
+          "txtContent": "[$field_14]"
+         }
+        ]
+       },
+       {
+        "elmType": "span",
+        "style": {
+         "display": "=if([$field_16]=='','none','inline-block')",
+         "margin-right": "16px",
+         "font-size": "12px",
+         "color": "#4A5568"
+        },
+        "children": [
+         {
+          "elmType": "span",
+          "attributes": {
+           "iconName": "Clock"
+          },
+          "style": {
+           "font-size": "12px",
+           "margin-right": "5px",
+           "color": "#677486"
+          }
+         },
+         {
+          "elmType": "span",
+          "txtContent": "[$field_16]"
+         }
+        ]
+       },
+       {
+        "elmType": "span",
+        "style": {
+         "display": "=if([$field_20]=='','none','inline-block')",
+         "margin-right": "16px",
+         "font-size": "12px",
+         "color": "#4A5568"
+        },
+        "children": [
+         {
+          "elmType": "span",
+          "attributes": {
+           "iconName": "Tag"
+          },
+          "style": {
+           "font-size": "12px",
+           "margin-right": "5px",
+           "color": "#677486"
+          }
+         },
+         {
+          "elmType": "span",
+          "txtContent": "='Cód. ' + [$field_20]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "elmType": "div",
+      "style": {
+       "display": "=if((floor((Number([$field_6])+43200000)/86400000)-7*floor(floor((Number([$field_6])+43200000)/86400000)/7))==2 || (floor((Number([$field_6])+43200000)/86400000)-7*floor(floor((Number([$field_6])+43200000)/86400000)/7))==3,'block','none')",
+       "margin-top": "8px",
+       "padding": "5px 10px",
+       "border-radius": "8px",
+       "background-color": "#FBEFD5",
+       "color": "#8A5A00",
+       "font-size": "12px",
+       "font-weight": "700"
+      },
+      "children": [
+       {
+        "elmType": "span",
+        "attributes": {
+         "iconName": "Warning"
+        },
+        "style": {
+         "font-size": "12px",
+         "margin-right": "5px",
+         "color": "#8A5A00"
+        }
+       },
+       {
+        "elmType": "span",
+        "txtContent": "Fin de semana · ¿se puede hacer?"
+       }
+      ]
+     },
+     {
+      "elmType": "div",
+      "style": {
+       "display": "=if([$field_7]=='APROXIMADA','block','none')",
+       "margin-top": "8px",
+       "padding": "5px 10px",
+       "border-radius": "8px",
+       "background-color": "#EEF2FB",
+       "color": "#2D3E66",
+       "font-size": "12px"
+      },
+      "children": [
+       {
+        "elmType": "span",
+        "attributes": {
+         "iconName": "EventDate"
+        },
+        "style": {
+         "font-size": "12px",
+         "margin-right": "5px",
+         "color": "#2D3E66"
+        }
+       },
+       {
+        "elmType": "span",
+        "txtContent": "='Fecha aproximada: ' + [$field_8]"
+       }
+      ]
+     },
+     {
+      "elmType": "div",
+      "style": {
+       "display": "=if([$field_27]=='','none','block')",
+       "margin-top": "8px",
+       "padding": "6px 10px",
+       "border-radius": "8px",
+       "background-color": "#F2F4F7",
+       "color": "#2B3442",
+       "font-size": "12px"
+      },
+      "children": [
+       {
+        "elmType": "span",
+        "attributes": {
+         "iconName": "Comment"
+        },
+        "style": {
+         "font-size": "12px",
+         "margin-right": "5px",
+         "color": "#2B3442"
+        }
+       },
+       {
+        "elmType": "span",
+        "txtContent": "[$field_27]"
+       }
+      ]
+     }
+    ]
    }
   ]
  }
