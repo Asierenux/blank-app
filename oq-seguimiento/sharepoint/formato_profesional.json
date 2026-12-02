@@ -15,9 +15,33 @@
      "style": {
       "font-size": "15px",
       "font-weight": "700",
-      "color": "#101828"
+      "color": "=if(floor((Number(@group.fieldData)+43200000)/86400000)==floor((Number(@now)+3600000)/86400000),'#175CD3','#101828')",
+      "margin-right": "6px"
+     },
+     "txtContent": "=if((floor((Number(@group.fieldData)+43200000)/86400000)-7*floor(floor((Number(@group.fieldData)+43200000)/86400000)/7))==3,'Domingo',if((floor((Number(@group.fieldData)+43200000)/86400000)-7*floor(floor((Number(@group.fieldData)+43200000)/86400000)/7))==2,'Sábado',if((floor((Number(@group.fieldData)+43200000)/86400000)-7*floor(floor((Number(@group.fieldData)+43200000)/86400000)/7))==1,'Viernes',if((floor((Number(@group.fieldData)+43200000)/86400000)-7*floor(floor((Number(@group.fieldData)+43200000)/86400000)/7))==0,'Jueves',if((floor((Number(@group.fieldData)+43200000)/86400000)-7*floor(floor((Number(@group.fieldData)+43200000)/86400000)/7))==6,'Miércoles',if((floor((Number(@group.fieldData)+43200000)/86400000)-7*floor(floor((Number(@group.fieldData)+43200000)/86400000)/7))==5,'Martes',if((floor((Number(@group.fieldData)+43200000)/86400000)-7*floor(floor((Number(@group.fieldData)+43200000)/86400000)/7))==4,'Lunes','')))))))"
+    },
+    {
+     "elmType": "span",
+     "style": {
+      "font-size": "15px",
+      "font-weight": "700",
+      "color": "=if(floor((Number(@group.fieldData)+43200000)/86400000)==floor((Number(@now)+3600000)/86400000),'#175CD3','#101828')"
      },
      "txtContent": "=@group.fieldData.displayValue"
+    },
+    {
+     "elmType": "span",
+     "style": {
+      "display": "=if(floor((Number(@group.fieldData)+43200000)/86400000)==floor((Number(@now)+3600000)/86400000),'inline-block','none')",
+      "font-size": "11px",
+      "font-weight": "700",
+      "color": "#FFFFFF",
+      "background-color": "#175CD3",
+      "border-radius": "12px",
+      "padding": "2px 9px",
+      "margin-left": "10px"
+     },
+     "txtContent": "HOY"
     },
     {
      "elmType": "span",
@@ -39,7 +63,7 @@
   "elmType": "div",
   "style": {
    "display": "block",
-   "width": "960px",
+   "width": "1060px",
    "box-sizing": "border-box",
    "background-color": "#FFFFFF",
    "border": "1px solid #D0D5DD",
@@ -99,7 +123,7 @@
     "style": {
      "display": "inline-block",
      "vertical-align": "top",
-     "width": "430px",
+     "width": "520px",
      "padding-right": "16px",
      "box-sizing": "border-box"
     },
