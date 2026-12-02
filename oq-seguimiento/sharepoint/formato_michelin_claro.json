@@ -345,5 +345,6 @@
   "customRowAction": {
    "action": "defaultClick"
   }
- }
+ },
+ "hideSelection": true
 }
