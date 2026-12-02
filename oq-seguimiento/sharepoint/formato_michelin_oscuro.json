@@ -13,12 +13,10 @@
     {
      "elmType": "span",
      "style": {
-      "font-family": "'Arial Narrow', 'Segoe UI', Arial, sans-serif",
       "font-style": "italic",
       "font-weight": "700",
       "font-size": "20px",
-      "color": "#5B93E8",
-      "text-transform": "uppercase"
+      "color": "#5B93E8"
      },
      "txtContent": "=@group.fieldData.displayValue"
     },
@@ -47,7 +45,6 @@
    "display": "block",
    "width": "1060px",
    "box-sizing": "border-box",
-   "font-family": "'Noto Sans', 'Segoe UI', Arial, sans-serif",
    "background-color": "=if([$field_26]=='Éxito','#0F2E2A',if([$field_26]=='Parcial','#2E2614',if([$field_26]=='No éxito','#3A1A1F',if([$field_26]=='Anulada','#1A2338',if([$SEGUIDO]==true,'#102A2B',if(Number([$field_6])+86400000<Number(@now),'#341A22','#101D38'))))))",
    "border": "1px solid #2A3F66",
    "border-left": "='5px solid ' + if(indexOf([$field_10],'OCT1')>=0,'#5B93E8',if(indexOf([$field_10],'OCT3')>=0,'#A98BF0',if(indexOf([$field_10],'OCT2')>=0,'#33D4B0',if(indexOf([$field_10],'EXT')>=0,'#FFB545','#7E90AC'))))",
@@ -71,7 +68,6 @@
       "elmType": "div",
       "style": {
        "display": "block",
-       "font-family": "'Arial Narrow', 'Segoe UI', Arial, sans-serif",
        "font-style": "italic",
        "font-weight": "700",
        "font-size": "19px",
@@ -303,8 +299,7 @@
        "display": "block",
        "font-size": "12px",
        "color": "#9DB3D4",
-       "margin-top": "3px",
-       "font-family": "Consolas, monospace"
+       "margin-top": "3px"
       },
       "txtContent": "=if([$field_20]=='','','Cód. ' + [$field_20])"
      }
@@ -328,10 +323,9 @@
        "font-weight": "700",
        "border-radius": "999px",
        "padding": "3px 10px",
-       "border": "1px solid",
+       "border": "='1px solid ' + if([$field_26]=='Éxito','#1F7A55',if([$field_26]=='Parcial','#8A6A26',if([$field_26]=='No éxito','#8A3A36',if([$field_26]=='Anulada','#3B4E72',if([$SEGUIDO]==true,'#1F7A55',if(Number([$field_6])+86400000<Number(@now),'#8A3A36','#2A3F66'))))))",
        "color": "=if([$field_26]=='Éxito','#33D489',if([$field_26]=='Parcial','#FFB545',if([$field_26]=='No éxito','#FF6B5E',if([$field_26]=='Anulada','#9DB3D4',if([$SEGUIDO]==true,'#33D489',if(Number([$field_6])+86400000<Number(@now),'#FF6B5E','#9DB3D4'))))))",
-       "background-color": "=if([$field_26]=='Éxito','#0E3328',if([$field_26]=='Parcial','#3A2E12',if([$field_26]=='No éxito','#3D1B1E',if([$field_26]=='Anulada','#1A2338',if([$SEGUIDO]==true,'#0E3328',if(Number([$field_6])+86400000<Number(@now),'#3D1B1E','#16264A'))))))",
-       "border-color": "=if([$field_26]=='Éxito','#1F7A55',if([$field_26]=='Parcial','#8A6A26',if([$field_26]=='No éxito','#8A3A36',if([$field_26]=='Anulada','#3B4E72',if([$SEGUIDO]==true,'#1F7A55',if(Number([$field_6])+86400000<Number(@now),'#8A3A36','#2A3F66'))))))"
+       "background-color": "=if([$field_26]=='Éxito','#0E3328',if([$field_26]=='Parcial','#3A2E12',if([$field_26]=='No éxito','#3D1B1E',if([$field_26]=='Anulada','#1A2338',if([$SEGUIDO]==true,'#0E3328',if(Number([$field_6])+86400000<Number(@now),'#3D1B1E','#16264A'))))))"
       },
       "txtContent": "=if([$field_26]=='Éxito','ÉXITO',if([$field_26]=='Parcial','PARCIAL',if([$field_26]=='No éxito','NO ÉXITO',if([$field_26]=='Anulada','ANULADA',if([$SEGUIDO]==true,'SEGUIDA',if(Number([$field_6])+86400000<Number(@now),'VENCIDA','PENDIENTE'))))))"
      },
@@ -350,10 +344,9 @@
          "font-weight": "700",
          "border-radius": "999px",
          "padding": "3px 10px",
-         "border": "1px solid",
+         "border": "1px solid #FCE500",
          "color": "#241A00",
-         "background-color": "#FCE500",
-         "border-color": "#FCE500"
+         "background-color": "#FCE500"
         },
         "txtContent": "HOY"
        }
