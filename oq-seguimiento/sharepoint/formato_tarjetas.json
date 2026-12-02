@@ -46,14 +46,15 @@
    "display": "flex",
    "flex-direction": "column",
    "box-sizing": "border-box",
-   "width": "calc(100% - 16px)",
    "margin": "4px 8px",
    "padding": "10px 14px",
    "background-color": "#FFFFFF",
    "border": "1px solid #DDE2EA",
    "border-left": "='6px solid ' + if(indexOf([$field_10],'OCT1')>=0,'#2456D6',if(indexOf([$field_10],'OCT3')>=0,'#7440C4',if(indexOf([$field_10],'OCT2')>=0,'#0B7A6B',if(indexOf([$field_10],'EXT')>=0,'#B05A00','#7B8798'))))",
    "border-radius": "10px",
-   "cursor": "pointer"
+   "cursor": "pointer",
+   "min-width": "320px",
+   "max-width": "1100px"
   },
   "children": [
    {
@@ -94,10 +95,10 @@
        "font-weight": "700",
        "border-radius": "10px",
        "padding": "1px 9px",
-       "background-color": "=if([$field_26]=='Éxito','#DCF2E7',if([$field_26]=='Parcial','#FBEFD5',if([$field_26]=='No éxito','#FADBD8',if([$field_26]=='Anulada','#ECEEF2',if([$SEGUIDO]==true,'#DCE6FB',if(addDays([$field_6],1)<@now,'#C0362C','#ECEEF2'))))))",
-       "color": "=if([$field_26]=='Éxito','#0F7A50',if([$field_26]=='Parcial','#8A5A00',if([$field_26]=='No éxito','#B4231A',if([$field_26]=='Anulada','#5B6575',if([$SEGUIDO]==true,'#2456D6',if(addDays([$field_6],1)<@now,'#FFFFFF','#5B6575'))))))"
+       "background-color": "=if([$field_26]=='Éxito','#DCF2E7',if([$field_26]=='Parcial','#FBEFD5',if([$field_26]=='No éxito','#FADBD8',if([$field_26]=='Anulada','#ECEEF2',if([$SEGUIDO]==true,'#DCE6FB',if(Number([$field_6])+86400000<Number(@now),'#C0362C','#ECEEF2'))))))",
+       "color": "=if([$field_26]=='Éxito','#0F7A50',if([$field_26]=='Parcial','#8A5A00',if([$field_26]=='No éxito','#B4231A',if([$field_26]=='Anulada','#5B6575',if([$SEGUIDO]==true,'#2456D6',if(Number([$field_6])+86400000<Number(@now),'#FFFFFF','#5B6575'))))))"
       },
-      "txtContent": "=if([$field_26]=='Éxito','★ Éxito',if([$field_26]=='Parcial','◐ Parcial',if([$field_26]=='No éxito','✗ No éxito',if([$field_26]=='Anulada','– Anulada',if([$SEGUIDO]==true,'✓ Seguida',if(addDays([$field_6],1)<@now,'! Vencida','Pendiente'))))))"
+      "txtContent": "=if([$field_26]=='Éxito','★ Éxito',if([$field_26]=='Parcial','◐ Parcial',if([$field_26]=='No éxito','✗ No éxito',if([$field_26]=='Anulada','– Anulada',if([$SEGUIDO]==true,'✓ Seguida',if(Number([$field_6])+86400000<Number(@now),'! Vencida','Pendiente'))))))"
      },
      {
       "elmType": "span",

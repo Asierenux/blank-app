@@ -1,0 +1,36 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/row-formatting.schema.json",
+ "hideColumnHeader": true,
+ "rowFormatter": {
+  "elmType": "div",
+  "style": {
+   "padding": "8px",
+   "margin": "4px",
+   "border-left": "6px solid #2456D6",
+   "background-color": "#FFFFFF"
+  },
+  "children": [
+   {
+    "elmType": "span",
+    "style": {
+     "font-weight": "700"
+    },
+    "txtContent": "[$field_1]"
+   },
+   {
+    "elmType": "span",
+    "style": {
+     "margin-left": "10px"
+    },
+    "txtContent": "[$field_10]"
+   },
+   {
+    "elmType": "span",
+    "style": {
+     "margin-left": "10px"
+    },
+    "txtContent": "[$field_13]"
+   }
+  ]
+ }
+}
