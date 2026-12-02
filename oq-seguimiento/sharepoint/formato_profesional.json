@@ -39,7 +39,7 @@
   "elmType": "div",
   "style": {
    "display": "block",
-   "width": "1060px",
+   "width": "960px",
    "box-sizing": "border-box",
    "background-color": "=if([$field_26]=='Éxito','#E9F7EF',if([$field_26]=='Parcial','#FFF7E8',if([$field_26]=='No éxito','#FDECEA',if([$field_26]=='Anulada','#F4F5F7',if([$SEGUIDO]==true,'#F3FBF6',if(Number([$field_6])+86400000<Number(@now),'#FFF3F1','#FFFFFF'))))))",
    "border": "1px solid #D0D5DD",
@@ -99,7 +99,7 @@
     "style": {
      "display": "inline-block",
      "vertical-align": "top",
-     "width": "520px",
+     "width": "430px",
      "padding-right": "16px",
      "box-sizing": "border-box"
     },
