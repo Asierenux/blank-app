@@ -42,7 +42,8 @@
    "background-color": "#FFFFFF",
    "border": "1px solid #DDE2EA",
    "border-left": "='6px solid ' + if(indexOf([$field_10],'OCT1')>=0,'#2456D6',if(indexOf([$field_10],'OCT3')>=0,'#7440C4',if(indexOf([$field_10],'OCT2')>=0,'#0B7A6B',if(indexOf([$field_10],'EXT')>=0,'#B05A00','#7B8798'))))",
-   "border-radius": "8px"
+   "border-radius": "8px",
+   "display": "block"
   },
   "children": [
    {
@@ -94,14 +95,18 @@
       },
       "txtContent": "=if([$field_20]=='','','Cód. ' + [$field_20])"
      }
-    ]
+    ],
+    "style": {
+     "display": "block"
+    }
    },
    {
     "elmType": "div",
     "style": {
      "font-size": "14px",
      "color": "#1C2430",
-     "margin-top": "4px"
+     "margin-top": "4px",
+     "display": "block"
     },
     "txtContent": "[$field_13]"
    },
@@ -110,7 +115,8 @@
     "style": {
      "font-size": "12px",
      "color": "#677486",
-     "margin-top": "2px"
+     "margin-top": "2px",
+     "display": "block"
     },
     "txtContent": "=[$field_14] + if([$field_16]=='','',' · ' + [$field_16])"
    },
