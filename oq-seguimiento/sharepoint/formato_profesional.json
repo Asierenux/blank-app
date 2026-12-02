@@ -126,7 +126,7 @@
        {
         "elmType": "span",
         "style": {
-         "display": "=if([$field_17]=='','none','inline-block')",
+         "display": "=if([$field_17]=='' || [$field_17]=='-' || toLowerCase([$field_17])=='ras','none','inline-block')",
          "margin-right": "14px"
         },
         "children": [
@@ -151,7 +151,7 @@
        {
         "elmType": "span",
         "style": {
-         "display": "=if([$field_18]=='','none','inline-block')",
+         "display": "=if([$field_18]=='' || [$field_18]=='-' || toLowerCase([$field_18])=='ras','none','inline-block')",
          "margin-right": "14px"
         },
         "children": [
@@ -176,7 +176,7 @@
        {
         "elmType": "span",
         "style": {
-         "display": "=if([$field_19]=='','none','inline-block')",
+         "display": "=if([$field_19]=='' || [$field_19]=='-' || toLowerCase([$field_19])=='ras','none','inline-block')",
          "margin-right": "14px"
         },
         "children": [
