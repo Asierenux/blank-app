@@ -128,22 +128,41 @@
         "elmType": "span",
         "style": {
          "display": "=if([$field_17]=='' || [$field_17]=='-' || toLowerCase([$field_17])=='ras','none','inline-block')",
-         "margin-right": "14px"
+         "margin-right": "8px",
+         "margin-top": "4px",
+         "border": "1px solid #0E7C66",
+         "border-radius": "6px",
+         "overflow": "hidden",
+         "background-color": "#E8F7F2",
+         "vertical-align": "middle",
+         "line-height": "20px"
         },
         "children": [
          {
           "elmType": "span",
           "style": {
-           "color": "#98A2B3",
-           "margin-right": "4px"
+           "display": "inline-block",
+           "background-color": "#0E7C66",
+           "color": "#FFFFFF",
+           "font-size": "10px",
+           "font-weight": "700",
+           "padding": "0 7px",
+           "letter-spacing": "0.4px",
+           "line-height": "20px",
+           "vertical-align": "top"
           },
-          "txtContent": "Preparación"
+          "txtContent": "PREPARACIÓN"
          },
          {
           "elmType": "span",
           "style": {
-           "color": "#344054",
-           "font-weight": "600"
+           "display": "inline-block",
+           "color": "#0E7C66",
+           "font-size": "13px",
+           "font-weight": "700",
+           "padding": "0 9px",
+           "line-height": "20px",
+           "vertical-align": "top"
           },
           "txtContent": "[$field_17]"
          }
@@ -153,22 +172,41 @@
         "elmType": "span",
         "style": {
          "display": "=if([$field_18]=='' || [$field_18]=='-' || toLowerCase([$field_18])=='ras','none','inline-block')",
-         "margin-right": "14px"
+         "margin-right": "8px",
+         "margin-top": "4px",
+         "border": "1px solid #C2410C",
+         "border-radius": "6px",
+         "overflow": "hidden",
+         "background-color": "#FFF1EA",
+         "vertical-align": "middle",
+         "line-height": "20px"
         },
         "children": [
          {
           "elmType": "span",
           "style": {
-           "color": "#98A2B3",
-           "margin-right": "4px"
+           "display": "inline-block",
+           "background-color": "#C2410C",
+           "color": "#FFFFFF",
+           "font-size": "10px",
+           "font-weight": "700",
+           "padding": "0 7px",
+           "letter-spacing": "0.4px",
+           "line-height": "20px",
+           "vertical-align": "top"
           },
-          "txtContent": "Confección"
+          "txtContent": "CONFECCIÓN"
          },
          {
           "elmType": "span",
           "style": {
-           "color": "#344054",
-           "font-weight": "600"
+           "display": "inline-block",
+           "color": "#C2410C",
+           "font-size": "13px",
+           "font-weight": "700",
+           "padding": "0 9px",
+           "line-height": "20px",
+           "vertical-align": "top"
           },
           "txtContent": "[$field_18]"
          }
@@ -178,22 +216,41 @@
         "elmType": "span",
         "style": {
          "display": "=if([$field_19]=='' || [$field_19]=='-' || toLowerCase([$field_19])=='ras','none','inline-block')",
-         "margin-right": "14px"
+         "margin-right": "8px",
+         "margin-top": "4px",
+         "border": "1px solid #061866",
+         "border-radius": "6px",
+         "overflow": "hidden",
+         "background-color": "#EDF1FC",
+         "vertical-align": "middle",
+         "line-height": "20px"
         },
         "children": [
          {
           "elmType": "span",
           "style": {
-           "color": "#98A2B3",
-           "margin-right": "4px"
+           "display": "inline-block",
+           "background-color": "#061866",
+           "color": "#FFFFFF",
+           "font-size": "10px",
+           "font-weight": "700",
+           "padding": "0 7px",
+           "letter-spacing": "0.4px",
+           "line-height": "20px",
+           "vertical-align": "top"
           },
-          "txtContent": "Terminación"
+          "txtContent": "TERMINACIÓN"
          },
          {
           "elmType": "span",
           "style": {
-           "color": "#344054",
-           "font-weight": "600"
+           "display": "inline-block",
+           "color": "#061866",
+           "font-size": "13px",
+           "font-weight": "700",
+           "padding": "0 9px",
+           "line-height": "20px",
+           "vertical-align": "top"
           },
           "txtContent": "[$field_19]"
          }
