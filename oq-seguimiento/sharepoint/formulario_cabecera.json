@@ -78,7 +78,7 @@
    "children": [
     {
      "elmType": "div",
-     "txtContent": "='📅 ' + toLocaleDateString([$field_6])",
+     "txtContent": "='Prevista: ' + toLocaleDateString([$field_6])",
      "style": {
       "color": "#FCE500",
       "font-size": "13px",
@@ -88,7 +88,7 @@
     },
     {
      "elmType": "div",
-     "txtContent": "=if([$field_14]=='','','👤 ' + [$field_14])",
+     "txtContent": "=if([$field_14]=='','','Solicitante: ' + [$field_14])",
      "style": {
       "color": "#FFFFFF",
       "font-size": "13px",
@@ -107,7 +107,7 @@
       {
        "elmType": "div",
        "style": {
-        "display": "=if([$ield_17]=='' || [$ield_17]=='-' || toLowerCase([$ield_17])=='ras','none','inline-flex')",
+        "display": "=if([$field_17]=='' || [$field_17]=='-' || toLowerCase([$field_17])=='ras','none','inline-flex')",
         "border": "1px solid #0E7C66",
         "border-radius": "4px",
         "overflow": "hidden",
@@ -143,7 +143,7 @@
       {
        "elmType": "div",
        "style": {
-        "display": "=if([$ield_18]=='' || [$ield_18]=='-' || toLowerCase([$ield_18])=='ras','none','inline-flex')",
+        "display": "=if([$field_18]=='' || [$field_18]=='-' || toLowerCase([$field_18])=='ras','none','inline-flex')",
         "border": "1px solid #C2410C",
         "border-radius": "4px",
         "overflow": "hidden",
@@ -179,7 +179,7 @@
       {
        "elmType": "div",
        "style": {
-        "display": "=if([$ield_19]=='' || [$ield_19]=='-' || toLowerCase([$ield_19])=='ras','none','inline-flex')",
+        "display": "=if([$field_19]=='' || [$field_19]=='-' || toLowerCase([$field_19])=='ras','none','inline-flex')",
         "border": "1px solid #061866",
         "border-radius": "4px",
         "overflow": "hidden",
