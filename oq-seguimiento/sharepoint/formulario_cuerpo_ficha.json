@@ -1,0 +1,34 @@
+{
+ "sections": [
+  {
+   "displayname": "✏️ Rellenar el seguimiento",
+   "fields": [
+    "¿Seguido?",
+    "Resultado",
+    "Fecha de seguimiento",
+    "Seguido por",
+    "Comentarios"
+   ]
+  },
+  {
+   "displayname": "Datos completos de la OQ (vienen del Excel)",
+   "fields": [
+    "OQ",
+    "Fecha prevista",
+    "Taller",
+    "Motivo",
+    "Solicitante",
+    "Referencia",
+    "Duración",
+    "Códigos",
+    "Tareas del taller",
+    "Tareas FP / DM",
+    "Preparación",
+    "Confección",
+    "Terminación",
+    "Paso anterior",
+    "PASOS"
+   ]
+  }
+ ]
+}

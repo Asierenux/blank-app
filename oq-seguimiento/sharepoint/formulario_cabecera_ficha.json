@@ -1,0 +1,738 @@
+{
+ "elmType": "div",
+ "style": {
+  "width": "100%",
+  "box-sizing": "border-box",
+  "display": "flex",
+  "flex-direction": "column",
+  "text-align": "left"
+ },
+ "children": [
+  {
+   "elmType": "div",
+   "style": {
+    "width": "100%",
+    "box-sizing": "border-box",
+    "padding": "14px 18px",
+    "margin-bottom": "0",
+    "background-color": "#061866",
+    "border-bottom": "4px solid #FCE500",
+    "border-radius": "6px 6px 0 0",
+    "display": "flex",
+    "flex-direction": "column",
+    "align-items": "flex-start",
+    "text-align": "left"
+   },
+   "children": [
+    {
+     "elmType": "div",
+     "style": {
+      "display": "flex",
+      "align-items": "center",
+      "flex-wrap": "wrap",
+      "justify-content": "flex-start"
+     },
+     "children": [
+      {
+       "elmType": "div",
+       "txtContent": "[$field_1]",
+       "style": {
+        "color": "#FFFFFF",
+        "font-size": "24px",
+        "font-weight": "700",
+        "margin-right": "12px"
+       }
+      },
+      {
+       "elmType": "div",
+       "txtContent": "[$field_10]",
+       "style": {
+        "color": "#FFFFFF",
+        "background-color": "=if(indexOf([$field_10],'OCT1')>=0,'#3B6FD8',if(indexOf([$field_10],'OCT3')>=0,'#8E5CD9',if(indexOf([$field_10],'OCT2')>=0,'#12A594',if(indexOf([$field_10],'EXT')>=0,'#E8833A','#98A2B3'))))",
+        "font-size": "12px",
+        "font-weight": "700",
+        "padding": "2px 10px",
+        "border-radius": "10px",
+        "margin-right": "10px"
+       }
+      },
+      {
+       "elmType": "div",
+       "txtContent": "=if([$field_26]=='Éxito','✓ Éxito',if([$field_26]=='Parcial','◐ Parcial',if([$field_26]=='No éxito','✕ No éxito',if([$field_26]=='Anulada','⊘ Anulada',if([$SEGUIDO]==true,'✓ Seguida',if(Number([$field_6])+86400000<Number(@now),'! Vencida','○ Pendiente'))))))",
+       "style": {
+        "color": "=if([$field_26]=='Éxito','#067647',if([$field_26]=='Parcial','#B54708',if([$field_26]=='No éxito','#B42318',if([$field_26]=='Anulada','#475467',if([$SEGUIDO]==true,'#067647',if(Number([$field_6])+86400000<Number(@now),'#B42318','#475467'))))))",
+        "background-color": "=if([$field_26]=='Éxito','#ECFDF3',if([$field_26]=='Parcial','#FFFAEB',if([$field_26]=='No éxito','#FEF3F2',if([$field_26]=='Anulada','#F2F4F7',if([$SEGUIDO]==true,'#ECFDF3',if(Number([$field_6])+86400000<Number(@now),'#FEF3F2','#F2F4F7'))))))",
+        "font-size": "13px",
+        "font-weight": "700",
+        "padding": "2px 10px",
+        "border-radius": "10px",
+        "border": "='1px solid ' + if([$field_26]=='Éxito','#067647',if([$field_26]=='Parcial','#B54708',if([$field_26]=='No éxito','#B42318',if([$field_26]=='Anulada','#475467',if([$SEGUIDO]==true,'#067647',if(Number([$field_6])+86400000<Number(@now),'#B42318','#475467'))))))"
+       }
+      }
+     ]
+    },
+    {
+     "elmType": "div",
+     "txtContent": "[$field_13]",
+     "style": {
+      "color": "#DDE3F5",
+      "font-size": "14px",
+      "margin-top": "6px"
+     }
+    },
+    {
+     "elmType": "div",
+     "style": {
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "margin-top": "8px",
+      "justify-content": "flex-start"
+     },
+     "children": [
+      {
+       "elmType": "div",
+       "txtContent": "='Prevista: ' + toLocaleDateString([$field_6])",
+       "style": {
+        "color": "#FCE500",
+        "font-size": "13px",
+        "font-weight": "600",
+        "margin-right": "18px"
+       }
+      },
+      {
+       "elmType": "div",
+       "txtContent": "=if([$field_14]=='','','Solicitante: ' + [$field_14])",
+       "style": {
+        "color": "#FFFFFF",
+        "font-size": "13px",
+        "margin-right": "18px"
+       }
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "display": "=if([$field_17]=='' && [$field_18]=='' && [$field_19]=='','none','flex')",
+        "background-color": "#FFFFFF",
+        "padding": "3px",
+        "border-radius": "5px"
+       },
+       "children": [
+        {
+         "elmType": "div",
+         "style": {
+          "display": "=if([$field_17]=='' || [$field_17]=='-' || toLowerCase([$field_17])=='ras','none','inline-flex')",
+          "border": "1px solid #0E7C66",
+          "border-radius": "4px",
+          "overflow": "hidden",
+          "margin": "0 6px 0 0",
+          "font-size": "12px",
+          "line-height": "22px"
+         },
+         "children": [
+          {
+           "elmType": "span",
+           "txtContent": "PREPARACIÓN",
+           "style": {
+            "background-color": "#0E7C66",
+            "color": "#FFFFFF",
+            "font-weight": "700",
+            "padding": "0 8px",
+            "font-size": "10px",
+            "letter-spacing": "0.5px"
+           }
+          },
+          {
+           "elmType": "span",
+           "txtContent": "[$field_17]",
+           "style": {
+            "background-color": "#E8F7F2",
+            "color": "#0E7C66",
+            "font-weight": "700",
+            "padding": "0 8px"
+           }
+          }
+         ]
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "display": "=if([$field_18]=='' || [$field_18]=='-' || toLowerCase([$field_18])=='ras','none','inline-flex')",
+          "border": "1px solid #C2410C",
+          "border-radius": "4px",
+          "overflow": "hidden",
+          "margin": "0 6px 0 0",
+          "font-size": "12px",
+          "line-height": "22px"
+         },
+         "children": [
+          {
+           "elmType": "span",
+           "txtContent": "CONFECCIÓN",
+           "style": {
+            "background-color": "#C2410C",
+            "color": "#FFFFFF",
+            "font-weight": "700",
+            "padding": "0 8px",
+            "font-size": "10px",
+            "letter-spacing": "0.5px"
+           }
+          },
+          {
+           "elmType": "span",
+           "txtContent": "[$field_18]",
+           "style": {
+            "background-color": "#FFF1EA",
+            "color": "#C2410C",
+            "font-weight": "700",
+            "padding": "0 8px"
+           }
+          }
+         ]
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "display": "=if([$field_19]=='' || [$field_19]=='-' || toLowerCase([$field_19])=='ras','none','inline-flex')",
+          "border": "1px solid #061866",
+          "border-radius": "4px",
+          "overflow": "hidden",
+          "margin": "0 6px 0 0",
+          "font-size": "12px",
+          "line-height": "22px"
+         },
+         "children": [
+          {
+           "elmType": "span",
+           "txtContent": "TERMINACIÓN",
+           "style": {
+            "background-color": "#061866",
+            "color": "#FFFFFF",
+            "font-weight": "700",
+            "padding": "0 8px",
+            "font-size": "10px",
+            "letter-spacing": "0.5px"
+           }
+          },
+          {
+           "elmType": "span",
+           "txtContent": "[$field_19]",
+           "style": {
+            "background-color": "#EDF1FC",
+            "color": "#061866",
+            "font-weight": "700",
+            "padding": "0 8px"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "elmType": "div",
+   "style": {
+    "display": "flex",
+    "flex-wrap": "wrap",
+    "align-items": "stretch",
+    "background-color": "#F2F4F7",
+    "padding": "8px",
+    "border-radius": "0 0 6px 6px",
+    "margin-bottom": "10px"
+   },
+   "children": [
+    {
+     "elmType": "div",
+     "style": {
+      "flex": "1 1 300px",
+      "min-width": "260px",
+      "background-color": "#FFFFFF",
+      "border-radius": "8px",
+      "border": "1px solid #E4E7EC",
+      "border-top": "4px solid #FCE500",
+      "padding": "14px 16px",
+      "margin": "6px",
+      "box-sizing": "border-box",
+      "box-shadow": "0 1px 3px rgba(16,24,40,0.08)"
+     },
+     "children": [
+      {
+       "elmType": "div",
+       "style": {
+        "font-size": "15px",
+        "font-weight": "700",
+        "color": "#061866",
+        "margin-bottom": "10px"
+       },
+       "txtContent": "Seguimiento"
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "background-color": "=if([$field_26]=='Éxito','#ECFDF3',if([$field_26]=='Parcial','#FFFAEB',if([$field_26]=='No éxito','#FEF3F2',if([$field_26]=='Anulada','#F2F4F7',if([$SEGUIDO]==true,'#ECFDF3',if(Number([$field_6])+86400000<Number(@now),'#FEF3F2','#F2F4F7'))))))",
+        "color": "=if([$field_26]=='Éxito','#067647',if([$field_26]=='Parcial','#B54708',if([$field_26]=='No éxito','#B42318',if([$field_26]=='Anulada','#475467',if([$SEGUIDO]==true,'#067647',if(Number([$field_6])+86400000<Number(@now),'#B42318','#475467'))))))",
+        "border": "='2px solid ' + if([$field_26]=='Éxito','#067647',if([$field_26]=='Parcial','#B54708',if([$field_26]=='No éxito','#B42318',if([$field_26]=='Anulada','#475467',if([$SEGUIDO]==true,'#067647',if(Number([$field_6])+86400000<Number(@now),'#B42318','#475467'))))))",
+        "border-radius": "8px",
+        "padding": "10px",
+        "text-align": "center",
+        "font-size": "20px",
+        "font-weight": "800",
+        "letter-spacing": "1px",
+        "margin-bottom": "10px"
+       },
+       "txtContent": "=if([$field_26]=='Éxito','✓ ÉXITO',if([$field_26]=='Parcial','◐ PARCIAL',if([$field_26]=='No éxito','✕ NO ÉXITO',if([$field_26]=='Anulada','⊘ ANULADA',if([$SEGUIDO]==true,'✓ SEGUIDA',if(Number([$field_6])+86400000<Number(@now),'! VENCIDA','○ PENDIENTE'))))))"
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "font-size": "13px",
+        "color": "#475467",
+        "margin-bottom": "8px"
+       },
+       "children": [
+        {
+         "elmType": "div",
+         "style": {
+          "margin-right": "14px",
+          "display": "=if([$field_28]=='','none','block')"
+         },
+         "txtContent": "='Fecha: ' + toLocaleDateString([$field_28])"
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "display": "=if([$SEGUIDO_POR]=='','none','block')"
+         },
+         "txtContent": "='Por: ' + [$SEGUIDO_POR]"
+        }
+       ]
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "background-color": "#FFFBE6",
+        "border-left": "='4px solid ' + if(indexOf([$field_10],'OCT1')>=0,'#3B6FD8',if(indexOf([$field_10],'OCT3')>=0,'#8E5CD9',if(indexOf([$field_10],'OCT2')>=0,'#12A594',if(indexOf([$field_10],'EXT')>=0,'#E8833A','#98A2B3'))))",
+        "border-radius": "4px",
+        "padding": "10px 12px"
+       },
+       "children": [
+        {
+         "elmType": "div",
+         "style": {
+          "font-size": "11px",
+          "font-weight": "700",
+          "letter-spacing": "0.8px",
+          "color": "#7A5C00",
+          "margin-bottom": "4px"
+         },
+         "txtContent": "='COMENTARIO DE ' + toUpperCase([$field_10])"
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "font-size": "14px",
+          "color": "#101828",
+          "white-space": "pre-wrap",
+          "line-height": "20px"
+         },
+         "txtContent": "=if([$field_27]=='','Sin comentarios todavía. Escríbelo abajo en «Comentarios».',[$field_27])"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "elmType": "div",
+     "style": {
+      "flex": "2 1 420px",
+      "min-width": "260px",
+      "background-color": "#FFFFFF",
+      "border-radius": "8px",
+      "border": "1px solid #E4E7EC",
+      "border-top": "4px solid #061866",
+      "padding": "14px 16px",
+      "margin": "6px",
+      "box-sizing": "border-box",
+      "box-shadow": "0 1px 3px rgba(16,24,40,0.08)"
+     },
+     "children": [
+      {
+       "elmType": "div",
+       "style": {
+        "font-size": "15px",
+        "font-weight": "700",
+        "color": "#061866",
+        "margin-bottom": "10px"
+       },
+       "txtContent": "Qué hay que hacer"
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "display": "=if([$field_23]=='','none','block')",
+        "margin-bottom": "10px"
+       },
+       "children": [
+        {
+         "elmType": "div",
+         "style": {
+          "font-size": "11px",
+          "font-weight": "700",
+          "letter-spacing": "0.8px",
+          "color": "#475467",
+          "margin-bottom": "4px"
+         },
+         "txtContent": "TAREAS DEL TALLER"
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "font-size": "15px",
+          "color": "#101828",
+          "white-space": "pre-wrap",
+          "line-height": "20px"
+         },
+         "txtContent": "[$field_23]"
+        }
+       ]
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "display": "=if([$field_24]=='','none','block')",
+        "margin-bottom": "10px"
+       },
+       "children": [
+        {
+         "elmType": "div",
+         "style": {
+          "font-size": "11px",
+          "font-weight": "700",
+          "letter-spacing": "0.8px",
+          "color": "#475467",
+          "margin-bottom": "4px"
+         },
+         "txtContent": "TAREAS FP / DM"
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "font-size": "14px",
+          "color": "#101828",
+          "white-space": "pre-wrap",
+          "line-height": "20px"
+         },
+         "txtContent": "[$field_24]"
+        }
+       ]
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "display": "flex",
+        "flex-wrap": "wrap"
+       },
+       "children": [
+        {
+         "elmType": "div",
+         "style": {
+          "flex": "1 1 120px",
+          "margin-right": "10px"
+         },
+         "children": [
+          {
+           "elmType": "div",
+           "style": {
+            "display": "=if([$field_16]=='','none','block')",
+            "margin-bottom": "10px"
+           },
+           "children": [
+            {
+             "elmType": "div",
+             "style": {
+              "font-size": "11px",
+              "font-weight": "700",
+              "letter-spacing": "0.8px",
+              "color": "#475467",
+              "margin-bottom": "4px"
+             },
+             "txtContent": "DURACIÓN"
+            },
+            {
+             "elmType": "div",
+             "style": {
+              "font-size": "14px",
+              "color": "#101828",
+              "white-space": "normal",
+              "line-height": "20px"
+             },
+             "txtContent": "[$field_16]"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "flex": "1 1 100px",
+          "margin-right": "10px"
+         },
+         "children": [
+          {
+           "elmType": "div",
+           "style": {
+            "display": "=if([$field_20]=='','none','block')",
+            "margin-bottom": "10px"
+           },
+           "children": [
+            {
+             "elmType": "div",
+             "style": {
+              "font-size": "11px",
+              "font-weight": "700",
+              "letter-spacing": "0.8px",
+              "color": "#475467",
+              "margin-bottom": "4px"
+             },
+             "txtContent": "CÓDIGOS"
+            },
+            {
+             "elmType": "div",
+             "style": {
+              "font-size": "14px",
+              "color": "#101828",
+              "white-space": "normal",
+              "line-height": "20px"
+             },
+             "txtContent": "[$field_20]"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "flex": "1 1 100px"
+         },
+         "children": [
+          {
+           "elmType": "div",
+           "style": {
+            "display": "=if([$field_12]=='','none','block')",
+            "margin-bottom": "10px"
+           },
+           "children": [
+            {
+             "elmType": "div",
+             "style": {
+              "font-size": "11px",
+              "font-weight": "700",
+              "letter-spacing": "0.8px",
+              "color": "#475467",
+              "margin-bottom": "4px"
+             },
+             "txtContent": "REFERENCIA"
+            },
+            {
+             "elmType": "div",
+             "style": {
+              "font-size": "14px",
+              "color": "#101828",
+              "white-space": "normal",
+              "line-height": "20px"
+             },
+             "txtContent": "[$field_12]"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "elmType": "div",
+     "style": {
+      "flex": "1 1 300px",
+      "min-width": "260px",
+      "background-color": "#FFFFFF",
+      "border-radius": "8px",
+      "border": "1px solid #E4E7EC",
+      "border-top": "4px solid #C2410C",
+      "padding": "14px 16px",
+      "margin": "6px",
+      "box-sizing": "border-box",
+      "box-shadow": "0 1px 3px rgba(16,24,40,0.08)"
+     },
+     "children": [
+      {
+       "elmType": "div",
+       "style": {
+        "font-size": "15px",
+        "font-weight": "700",
+        "color": "#061866",
+        "margin-bottom": "10px"
+       },
+       "txtContent": "Puesta en fabricación"
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "display": "=if([$field_17]=='' || [$field_17]=='-' || toLowerCase([$field_17])=='ras','none','flex')",
+        "align-items": "center",
+        "border": "2px solid #0E7C66",
+        "border-radius": "8px",
+        "overflow": "hidden",
+        "margin": "0 0 8px 0"
+       },
+       "children": [
+        {
+         "elmType": "div",
+         "style": {
+          "background-color": "#0E7C66",
+          "color": "#FFFFFF",
+          "font-weight": "700",
+          "font-size": "12px",
+          "letter-spacing": "0.6px",
+          "padding": "8px 12px",
+          "min-width": "110px"
+         },
+         "txtContent": "PREPARACIÓN"
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "background-color": "#E8F7F2",
+          "color": "#0E7C66",
+          "font-weight": "700",
+          "font-size": "18px",
+          "padding": "6px 14px",
+          "flex": "1"
+         },
+         "txtContent": "[$field_17]"
+        }
+       ]
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "display": "=if([$field_18]=='' || [$field_18]=='-' || toLowerCase([$field_18])=='ras','none','flex')",
+        "align-items": "center",
+        "border": "2px solid #C2410C",
+        "border-radius": "8px",
+        "overflow": "hidden",
+        "margin": "0 0 8px 0"
+       },
+       "children": [
+        {
+         "elmType": "div",
+         "style": {
+          "background-color": "#C2410C",
+          "color": "#FFFFFF",
+          "font-weight": "700",
+          "font-size": "12px",
+          "letter-spacing": "0.6px",
+          "padding": "8px 12px",
+          "min-width": "110px"
+         },
+         "txtContent": "CONFECCIÓN"
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "background-color": "#FFF1EA",
+          "color": "#C2410C",
+          "font-weight": "700",
+          "font-size": "18px",
+          "padding": "6px 14px",
+          "flex": "1"
+         },
+         "txtContent": "[$field_18]"
+        }
+       ]
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "display": "=if([$field_19]=='' || [$field_19]=='-' || toLowerCase([$field_19])=='ras','none','flex')",
+        "align-items": "center",
+        "border": "2px solid #061866",
+        "border-radius": "8px",
+        "overflow": "hidden",
+        "margin": "0 0 8px 0"
+       },
+       "children": [
+        {
+         "elmType": "div",
+         "style": {
+          "background-color": "#061866",
+          "color": "#FFFFFF",
+          "font-weight": "700",
+          "font-size": "12px",
+          "letter-spacing": "0.6px",
+          "padding": "8px 12px",
+          "min-width": "110px"
+         },
+         "txtContent": "TERMINACIÓN"
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "background-color": "#EDF1FC",
+          "color": "#061866",
+          "font-weight": "700",
+          "font-size": "18px",
+          "padding": "6px 14px",
+          "flex": "1"
+         },
+         "txtContent": "[$field_19]"
+        }
+       ]
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "display": "=if([$PASO_ANTERIOR]=='','none','block')",
+        "background-color": "#F5F8FF",
+        "border-left": "3px solid #3B6FD8",
+        "border-radius": "4px",
+        "padding": "8px 10px",
+        "margin-top": "4px"
+       },
+       "children": [
+        {
+         "elmType": "div",
+         "style": {
+          "font-size": "11px",
+          "font-weight": "700",
+          "letter-spacing": "0.8px",
+          "color": "#3B6FD8",
+          "margin-bottom": "4px"
+         },
+         "txtContent": "PASO ANTERIOR"
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "font-size": "13px",
+          "color": "#101828",
+          "white-space": "pre-wrap"
+         },
+         "txtContent": "[$PASO_ANTERIOR]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
