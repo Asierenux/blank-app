@@ -42,7 +42,7 @@
   "elmType": "div",
   "style": {
    "display": "block",
-   "width": "100%",
+   "width": "870px",
    "box-sizing": "border-box",
    "background-color": "#F5F3F1",
    "padding": "0 14px 12px 14px"
