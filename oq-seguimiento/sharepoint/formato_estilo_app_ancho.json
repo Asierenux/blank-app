@@ -403,5 +403,77 @@
    "action": "defaultClick"
   }
  },
- "hideSelection": true
+ "hideSelection": true,
+ "commandBarProps": {
+  "commands": [
+   {
+    "key": "new",
+    "hide": true
+   },
+   {
+    "key": "editInGridView",
+    "hide": true
+   },
+   {
+    "key": "share",
+    "hide": true
+   },
+   {
+    "key": "copyLink",
+    "hide": true
+   },
+   {
+    "key": "export",
+    "hide": true
+   },
+   {
+    "key": "exportListToExcel",
+    "hide": true
+   },
+   {
+    "key": "exportCSV",
+    "hide": true
+   },
+   {
+    "key": "integrate",
+    "hide": true
+   },
+   {
+    "key": "automate",
+    "hide": true
+   },
+   {
+    "key": "powerApps",
+    "hide": true
+   },
+   {
+    "key": "powerAutomate",
+    "hide": true
+   },
+   {
+    "key": "powerBI",
+    "hide": true
+   },
+   {
+    "key": "alertMe",
+    "hide": true
+   },
+   {
+    "key": "manageAlert",
+    "hide": true
+   },
+   {
+    "key": "sync",
+    "hide": true
+   },
+   {
+    "key": "addShortcut",
+    "hide": true
+   },
+   {
+    "key": "pinItem",
+    "hide": true
+   }
+  ]
+ }
 }
