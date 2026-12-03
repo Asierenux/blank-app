@@ -1,0 +1,21 @@
+{
+ "elmType": "div",
+ "style": {
+  "width": "100%",
+  "padding": "10px 14px",
+  "background-color": "#FFFBE6",
+  "border-left": "4px solid #FCE500",
+  "border-radius": "4px",
+  "box-sizing": "border-box"
+ },
+ "children": [
+  {
+   "elmType": "div",
+   "txtContent": "Al seguir la OQ: marca ¿Seguido?, elige Resultado, escribe el comentario y pon la Fecha de seguimiento real (aunque sea de ayer).",
+   "style": {
+    "color": "#344054",
+    "font-size": "13px"
+   }
+  }
+ ]
+}
