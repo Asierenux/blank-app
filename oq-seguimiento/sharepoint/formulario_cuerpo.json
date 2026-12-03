@@ -1,0 +1,20 @@
+{
+ "sections": [
+  {
+   "displayname": "1 · Seguimiento (rellenar aquí)",
+   "fields": ["¿Seguido?", "Resultado", "Fecha de seguimiento", "Seguido por", "Comentarios"]
+  },
+  {
+   "displayname": "2 · Qué hay que hacer",
+   "fields": ["Tareas del taller", "Tareas FP / DM", "Duración", "Códigos", "Referencia"]
+  },
+  {
+   "displayname": "3 · Puesta en fabricación",
+   "fields": ["Preparación", "Confección", "Terminación", "Paso anterior"]
+  },
+  {
+   "displayname": "4 · Datos de origen (vienen del Excel, no tocar)",
+   "fields": ["OQ", "Fecha prevista", "Taller", "Motivo", "Solicitante", "PASOS"]
+  }
+ ]
+}
