@@ -330,7 +330,7 @@
          "color": "#061866",
          "margin-bottom": "2px"
         },
-        "txtContent": "↳ PASO ANTERIOR (TALLER · ESTADO · COMENTARIO)"
+        "txtContent": "PASO ANTERIOR"
        },
        {
         "elmType": "div",
