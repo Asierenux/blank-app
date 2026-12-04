@@ -26,7 +26,7 @@ Excel ──(flujo cada 2 h)──► Lista OQ_Agenda ──► página SharePoi
 ## 2. Carpetas
 En el Flow, **+ Dataset → Folder** (nombres exactos):
 - `oq_seguimiento` → vacía. Aquí guarda la webapp lo que rellenan los talleres (`seguimiento.csv` y `historial.csv`).
-- `oq_recursos` → sube `logo_michelin_blanco.png`, `BIB-Bold.ttf`, `NotoSans-Regular.ttf`, `NotoSans-Bold.ttf` y la imagen de fondo de la cabecera de la app de CAB renombrada a `fondo_cabecera.png` (o `.jpg`/`.svg`). Opcional.
+- `oq_recursos` → sube `logo_michelin_blanco.png`, `BIB-Bold.ttf`, `NotoSans-Regular.ttf`, `NotoSans-Bold.ttf`. El fondo de la cabecera (zigzag + "M", como en CAB) ya va dentro del CSS; solo si quieres otro, sube `fondo_cabecera.png` (o `.jpg`/`.svg`). Opcional.
 
 Si creaste antes `oq_excel`, la receta y `oq_agenda` (plan B), puedes borrarlos.
 

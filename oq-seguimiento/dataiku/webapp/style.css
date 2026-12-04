@@ -4,9 +4,11 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Noto,'Noto Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
 button{font-family:inherit;cursor:pointer}
-/* Cabecera igual que la app de Consulta CAB: azul Michelin + patrón (--patron, imagen de oq_recursos) con degradado */
+/* Cabecera igual que la app de Consulta CAB: azul Michelin, zigzag de neumático y "M" grande (SVG incluido aquí;
+   si subes fondo_cabecera.png/.jpg/.svg a oq_recursos, el JS lo usa en su lugar) */
 .hero{position:relative;overflow:hidden;color:#fff;padding:26px 20px 120px;background-color:#061866;
-  background-image:linear-gradient(180deg,#06186600 0%,#061866cc 100%),var(--patron,none);
+  --patron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='520' viewBox='0 0 1600 520' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3Cpattern id='z' width='44' height='16' patternUnits='userSpaceOnUse'%3E%3Cpath d='M-11 16 L0 0 L11 16 L22 0 L33 16 L44 0 L55 16' fill='none' stroke='%2314268a' stroke-width='2.2' stroke-opacity='.55'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='1600' height='520' fill='%23061866'/%3E%3Crect width='1600' height='520' fill='url%28%23z%29'/%3E%3Cpath d='M1110 210 h44 l38 58 l38 -58 h44 v140 h-40 v-76 l-42 60 l-42 -60 v76 h-40 z' fill='%230b1c74' stroke='%2316298f' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image:linear-gradient(180deg,#06186600 0%,#061866cc 100%),var(--patron);
   background-size:cover;background-position:center}
 .in{position:relative;max-width:1100px;margin:0 auto}
 .nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
