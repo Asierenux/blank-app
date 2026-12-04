@@ -1,22 +1,22 @@
-:root{--navy:#0E1E62;--navy2:#061866;--yel:#FCE500;--bg:#F2F1EF;--ink:#101828;--soft:#475467;--line:#E4E7EC;
+:root{--navy:#061866;--navy2:#061866;--yel:#FFFF1A;--bg:#F2F1EF;--ink:#101828;--soft:#475467;--line:#E4E7EC;
   --oct1:#3B6FD8;--oct2:#12A594;--oct3:#8E5CD9;--ext:#E8833A;--gris:#98A2B3;
   --ok:#067647;--okbg:#ECFDF3;--ko:#B42318;--kobg:#FEF3F2;--pa:#B54708;--pabg:#FFFAEB;--ne:#475467;--nebg:#F2F4F7}
 *{box-sizing:border-box}
 body{margin:0;font-family:Noto,'Noto Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
 button{font-family:inherit;cursor:pointer}
-.hero{background:var(--navy);position:relative;overflow:hidden;padding:22px 16px 120px}
-.hero:before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 14px,transparent 14px 28px),
-             repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 14px,transparent 14px 28px)}
+/* Cabecera igual que la app de Consulta CAB: azul Michelin + patrón (--patron, imagen de oq_recursos) con degradado */
+.hero{position:relative;overflow:hidden;color:#fff;padding:26px 20px 120px;background-color:#061866;
+  background-image:linear-gradient(180deg,#06186600 0%,#061866cc 100%),var(--patron,none);
+  background-size:cover;background-position:center}
 .in{position:relative;max-width:1100px;margin:0 auto}
 .nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{height:42px}.logo-txt{display:none;font-family:BIB,Arial Black,sans-serif;font-style:italic;color:#fff;font-size:26px}
+.logo{height:62px;width:auto;filter:brightness(0) invert(1)}.logo-txt{display:none;font-family:BIB,Arial Black,sans-serif;font-style:italic;color:#fff;font-size:26px}
 .tabs{display:flex;background:rgba(255,255,255,.08);border-radius:22px;padding:3px;margin-left:auto}
 .tabs button{background:none;border:0;color:#fff;font-weight:700;font-size:14px;padding:7px 16px;border-radius:18px}
 .tabs button.on{background:var(--yel);color:var(--navy)}
 .user{border:1px solid rgba(255,255,255,.35);border-radius:20px;color:#fff;font-size:13px;padding:6px 14px}
-h1{font-family:BIB,Arial,sans-serif;color:#fff;font-size:44px;margin:24px 0 6px}
-.sub{color:#dce4f5;font-size:16px;max-width:620px}
+h1{font-family:BIB,Arial,sans-serif;color:#fff;font-size:42px;letter-spacing:-.5px;line-height:1.1;margin:22px 0 8px}
+.sub{color:#d3dbf5;font-size:16px;max-width:620px;line-height:1.55}
 .filtros{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:16px;padding:5px 12px;font-size:13px;font-weight:700}

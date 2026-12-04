@@ -29,6 +29,15 @@
     "@font-face{font-family:Noto;font-weight:700;src:url(" + URL('/recurso/NotoSans-Bold.ttf') + ")}";
   document.head.appendChild(st);
 
+  // fondo de la cabecera (mismo patrón que la app de CAB): primera imagen que exista en oq_recursos
+  (function fondo(nombres) {
+    if (!nombres.length) return;
+    var im = new Image(), u = URL('/recurso/' + nombres[0]);
+    im.onload = function () { document.querySelector('.hero').style.setProperty('--patron', 'url("' + u + '")'); };
+    im.onerror = function () { fondo(nombres.slice(1)); };
+    im.src = u;
+  })(['fondo_cabecera.png', 'fondo_cabecera.jpg', 'fondo_cabecera.svg']);
+
   // ---------- filtros
   function pintaFiltros() {
     $('fTaller').innerHTML = TALLERES.map(function (t) { return '<button class="chip' + (S.taller === t ? ' on' : '') + '" data-t="' + t + '">' + t + '</button>'; }).join('');
