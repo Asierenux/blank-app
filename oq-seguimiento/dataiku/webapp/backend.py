@@ -3,7 +3,8 @@
 Webapp "Agenda OQ" - pestaña Python (backend Flask).
 
 Usa:
-  dataset  "oq_agenda"      -> lo genera la receta preparar_oq desde el Excel (solo lectura)
+  dataset  "oq_agenda_sp"   -> la lista OQ_Agenda de SharePoint (conexión nativa). SOLO SE LEE, nunca se escribe:
+                               escribir en un dataset de lista SharePoint borra y rehace la lista entera.
   carpeta  "oq_seguimiento" -> aquí se guarda lo que rellenan los talleres:
                                  seguimiento.csv  (estado actual, una fila por AGENDA_ID)
                                  historial.csv    (cada guardado, con quién y cuándo)
@@ -14,13 +15,15 @@ import io
 import json
 import threading
 import time
+import unicodedata
 from datetime import date, datetime
 
 import dataiku
 import pandas as pd
 from flask import Response, request
 
-DATASET_AGENDA = "oq_agenda"
+DATASET_AGENDA = "oq_agenda_sp"   # dataset de Dataiku sobre la lista de SharePoint OQ_Agenda (SOLO LECTURA)
+ZONA = "Europe/Madrid"
 CARPETA_SEGUIMIENTO = "oq_seguimiento"
 CARPETA_RECURSOS = "oq_recursos"
 SEG_CSV = "seguimiento.csv"
@@ -28,7 +31,7 @@ HIST_CSV = "historial.csv"
 COLS_SEG = ["AGENDA_ID", "SEGUIDO", "FECHA_SEGUIMIENTO", "SEGUIDO_POR", "RESULTADO", "COMENTARIOS",
             "ACTUALIZADO_POR", "ACTUALIZADO_EN"]
 RESULTADOS = ["Pendiente", "Éxito", "Parcial", "No éxito", "Anulada"]
-REFRESCO_SEG = 300  # segundos que se cachea el dataset de agenda
+REFRESCO_SEG = 120  # segundos que se cachea la lectura de SharePoint
 
 _lock = threading.Lock()
 _cache = {"agenda": None, "t": 0}
@@ -74,16 +77,91 @@ def _escribir_csv(carpeta, ruta, df):
     carpeta.upload_data(ruta, df.to_csv(index=False).encode("utf-8"))
 
 
+# columnas de la lista de SharePoint -> nombres que usa la app (se comparan sin tildes, mayúsculas ni espacios)
+MAPA = {
+    "AGENDA_ID": ["title", "titulo", "agendaid"],
+    "OQ_ID": ["oq", "oqid"],
+    "OQ_NUMERO": ["oqnumero"], "OQ_VERSION": ["oqversion"], "N_EJECUCION": ["nejecucion"],
+    "FECHA_PREVISTA": ["fechaprevista", "field6"],
+    "TIPO_FECHA": ["tipofecha"], "FECHA_TEXTO_ORIGINAL": ["fechatextooriginal"],
+    "TALLER": ["taller", "field10"], "FECHA_REGISTRO": ["fecharegistro"],
+    "REFERENCIA": ["referencia"], "MOTIVO": ["motivo"], "SOLICITANTE": ["solicitante"], "DESTINO": ["destino"],
+    "DURACION": ["duracion"], "PREPARACION": ["preparacion"], "CONFECCION": ["confeccion"], "TERMINACION": ["terminacion"],
+    "CODIGOS": ["codigos"], "CBLS": ["cbls"], "DIMENSIONES": ["dimensiones"],
+    "TAREAS_TALLER": ["tareasdeltaller", "tareastaller"], "TAREAS_FP_DM": ["tareasfpdm", "tareasfpdm"],
+    "ES_ULTIMA_VERSION": ["esultimaversion"], "PASO_ANTERIOR_SP": ["pasoanterior"],
+    # seguimiento ya rellenado en SharePoint
+    "SEGUIDO": ["seguido"], "RESULTADO": ["resultado"], "COMENTARIOS": ["comentarios"],
+    "SEGUIDO_POR": ["seguidopor"], "FECHA_SEGUIMIENTO": ["fechadeseguimiento", "fechaseguimiento"],
+}
+
+
+def _clave(t):
+    t = unicodedata.normalize("NFKD", str(t)).encode("ascii", "ignore").decode().lower()
+    return "".join(c for c in t if c.isalnum())
+
+
+def _valor(v):
+    """Limpia lo que devuelve SharePoint: elecciones en JSON, decimales '26277.0', nulos."""
+    if v is None or (isinstance(v, float) and pd.isna(v)):
+        return ""
+    s = str(v).strip()
+    if s in ("nan", "None", "NaT", "null"):
+        return ""
+    if s.startswith("{") or s.startswith("["):
+        try:
+            j = json.loads(s)
+            if isinstance(j, dict):
+                return str(j.get("Value") or j.get("value") or j.get("LookupValue") or "")
+            if isinstance(j, list):
+                return ", ".join(str(x.get("Value", x) if isinstance(x, dict) else x) for x in j)
+        except Exception:
+            pass
+    if s.endswith(".0") and s[:-2].lstrip("-").isdigit():
+        s = s[:-2]
+    return s
+
+
+def _fecha_local(v):
+    """'2026-12-01T23:00:00Z' (UTC) -> '2026-12-02' (hora de España)."""
+    s = _valor(v)
+    if not s:
+        return ""
+    try:
+        t = pd.Timestamp(s)
+        if t.tzinfo is not None:
+            t = t.tz_convert(ZONA)
+        return t.strftime("%Y-%m-%d")
+    except Exception:
+        return s[:10]
+
+
 def _agenda():
     if _cache["agenda"] is None or time.time() - _cache["t"] > REFRESCO_SEG:
         df = dataiku.Dataset(DATASET_AGENDA).get_dataframe(infer_with_pandas=False)
-        df = df.astype(str).replace({"nan": "", "None": "", "NaT": ""})
-        _cache["agenda"], _cache["t"] = df, time.time()
+        cols = {_clave(c): c for c in df.columns}
+        out = pd.DataFrame(index=df.index)
+        for destino, candidatos in MAPA.items():
+            col = next((cols[c] for c in candidatos if c in cols), None)
+            out[destino] = df[col].map(_valor) if col is not None else ""
+        for c in ("FECHA_PREVISTA", "FECHA_REGISTRO", "FECHA_SEGUIMIENTO"):
+            col = next((cols[k] for k in MAPA[c] if k in cols), None)
+            out[c] = df[col].map(_fecha_local) if col is not None else ""
+        ult = out["ES_ULTIMA_VERSION"].str.lower()
+        out = out[~ult.isin(["no", "false", "0"])]                     # solo la última versión de cada OQ
+        out = out[out["AGENDA_ID"] != ""]
+        out["SEGUIDO"] = out["SEGUIDO"].str.lower().map(lambda v: "Sí" if v in ("sí", "si", "true", "1", "yes") else "No")
+        out["NOMBRE"] = ""
+        _cache["agenda"], _cache["t"] = out.reset_index(drop=True), time.time()
     return _cache["agenda"].copy()
 
 
 def _seguimiento():
     return _leer_csv(dataiku.Folder(CARPETA_SEGUIMIENTO), SEG_CSV, COLS_SEG)
+
+
+def _hoy():
+    return pd.Timestamp.now(tz=ZONA).strftime("%Y-%m-%d")
 
 
 def _estado(fila, hoy):
@@ -101,17 +179,19 @@ def _estado(fila, hoy):
 def _datos():
     agenda = _agenda()
     seg = _seguimiento().set_index("AGENDA_ID")
-    hoy = date.today().isoformat()
+    hoy = _hoy()
     filas = []
     for r in agenda.to_dict("records"):
-        s = seg.loc[r["AGENDA_ID"]].to_dict() if r["AGENDA_ID"] in seg.index else {}
-        r["SEGUIDO"] = s.get("SEGUIDO") or "No"
-        r["FECHA_SEGUIMIENTO"] = s.get("FECHA_SEGUIMIENTO", "")
-        r["SEGUIDO_POR"] = s.get("SEGUIDO_POR", "")
-        r["RESULTADO"] = s.get("RESULTADO") or "Pendiente"
-        r["COMENTARIOS"] = s.get("COMENTARIOS", "")
-        r["ACTUALIZADO_POR"] = s.get("ACTUALIZADO_POR", "")
-        r["ACTUALIZADO_EN"] = s.get("ACTUALIZADO_EN", "")
+        if r["AGENDA_ID"] in seg.index:        # lo guardado desde la webapp manda sobre lo de SharePoint
+            s = seg.loc[r["AGENDA_ID"]].to_dict()
+            for c in ("SEGUIDO", "FECHA_SEGUIMIENTO", "SEGUIDO_POR", "RESULTADO", "COMENTARIOS",
+                      "ACTUALIZADO_POR", "ACTUALIZADO_EN"):
+                r[c] = s.get(c, "")
+            r["ORIGEN"] = "Dataiku"
+        else:
+            r["ACTUALIZADO_POR"], r["ACTUALIZADO_EN"], r["ORIGEN"] = "", "", "SharePoint"
+        r["SEGUIDO"] = r.get("SEGUIDO") or "No"
+        r["RESULTADO"] = r.get("RESULTADO") if r.get("RESULTADO") in RESULTADOS else "Pendiente"
         r["ESTADO"] = _estado(r, hoy)
         filas.append(r)
     # paso anterior: la ejecución anterior de la misma OQ
@@ -125,7 +205,7 @@ def _datos():
                 txt += " · " + prev["COMENTARIOS"]
             f["PASO_ANTERIOR"] = txt
         else:
-            f["PASO_ANTERIOR"] = ""
+            f["PASO_ANTERIOR"] = f.get("PASO_ANTERIOR_SP", "")
     return filas
 
 
@@ -133,7 +213,7 @@ def _datos():
 @app.route("/api/datos")
 def api_datos():
     login, nombre = _usuario()
-    return _json({"hoy": date.today().isoformat(), "usuario": {"login": login, "nombre": nombre},
+    return _json({"hoy": _hoy(), "usuario": {"login": login, "nombre": nombre},
                   "resultados": RESULTADOS, "filas": _datos()})
 
 
