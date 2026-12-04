@@ -13,6 +13,7 @@ Usa:
 """
 import io
 import json
+import logging
 import threading
 import time
 import unicodedata
@@ -34,7 +35,7 @@ RESULTADOS = ["Pendiente", "Éxito", "Parcial", "No éxito", "Anulada"]
 REFRESCO_SEG = 120  # segundos que se cachea la lectura de SharePoint
 
 _lock = threading.Lock()
-_cache = {"agenda": None, "t": 0}
+_cache = {"agenda": None, "t": 0, "error": "", "leyendo": False, "seg_lectura": None}
 
 
 # ------------------------------------------------------------------ utilidades
@@ -136,23 +137,45 @@ def _fecha_local(v):
         return s[:10]
 
 
+def _leer_sharepoint():
+    df = dataiku.Dataset(DATASET_AGENDA).get_dataframe(infer_with_pandas=False)
+    cols = {_clave(c): c for c in df.columns}
+    out = pd.DataFrame(index=df.index)
+    for destino, candidatos in MAPA.items():
+        col = next((cols[c] for c in candidatos if c in cols), None)
+        out[destino] = df[col].map(_valor) if col is not None else ""
+    for c in ("FECHA_PREVISTA", "FECHA_REGISTRO", "FECHA_SEGUIMIENTO"):
+        col = next((cols[k] for k in MAPA[c] if k in cols), None)
+        out[c] = df[col].map(_fecha_local) if col is not None else ""
+    ult = out["ES_ULTIMA_VERSION"].str.lower()
+    out = out[~ult.isin(["no", "false", "0"])]                     # solo la última versión de cada OQ
+    out = out[out["AGENDA_ID"] != ""]
+    out["SEGUIDO"] = out["SEGUIDO"].str.lower().map(lambda v: "Sí" if v in ("sí", "si", "true", "1", "yes") else "No")
+    out["NOMBRE"] = ""
+    return out.reset_index(drop=True)
+
+
+def _refrescar():
+    """Lee la lista en segundo plano; mientras tanto se sirven los datos anteriores."""
+    if _cache.get("leyendo"):
+        return
+    _cache["leyendo"] = True
+    try:
+        t0 = time.time()
+        _cache["agenda"] = _leer_sharepoint()
+        _cache["t"], _cache["error"], _cache["seg_lectura"] = time.time(), "", round(time.time() - t0, 1)
+    except Exception as e:
+        _cache["error"] = f"{type(e).__name__}: {e}"
+        logging.exception("Error leyendo %s", DATASET_AGENDA)
+    finally:
+        _cache["leyendo"] = False
+
+
 def _agenda():
     if _cache["agenda"] is None or time.time() - _cache["t"] > REFRESCO_SEG:
-        df = dataiku.Dataset(DATASET_AGENDA).get_dataframe(infer_with_pandas=False)
-        cols = {_clave(c): c for c in df.columns}
-        out = pd.DataFrame(index=df.index)
-        for destino, candidatos in MAPA.items():
-            col = next((cols[c] for c in candidatos if c in cols), None)
-            out[destino] = df[col].map(_valor) if col is not None else ""
-        for c in ("FECHA_PREVISTA", "FECHA_REGISTRO", "FECHA_SEGUIMIENTO"):
-            col = next((cols[k] for k in MAPA[c] if k in cols), None)
-            out[c] = df[col].map(_fecha_local) if col is not None else ""
-        ult = out["ES_ULTIMA_VERSION"].str.lower()
-        out = out[~ult.isin(["no", "false", "0"])]                     # solo la última versión de cada OQ
-        out = out[out["AGENDA_ID"] != ""]
-        out["SEGUIDO"] = out["SEGUIDO"].str.lower().map(lambda v: "Sí" if v in ("sí", "si", "true", "1", "yes") else "No")
-        out["NOMBRE"] = ""
-        _cache["agenda"], _cache["t"] = out.reset_index(drop=True), time.time()
+        threading.Thread(target=_refrescar, daemon=True).start()
+    if _cache["agenda"] is None:
+        return None
     return _cache["agenda"].copy()
 
 
@@ -212,16 +235,19 @@ def _datos():
 # ------------------------------------------------------------------ rutas
 @app.route("/api/datos")
 def api_datos():
+    if _agenda() is None:   # primera lectura de SharePoint aún en curso (o con error)
+        return _json({"cargando": not _cache["error"], "error": _cache["error"]}, 202 if not _cache["error"] else 500)
     login, nombre = _usuario()
-    return _json({"hoy": _hoy(), "usuario": {"login": login, "nombre": nombre},
-                  "resultados": RESULTADOS, "filas": _datos()})
+    return _json({"hoy": _hoy(), "usuario": {"login": login, "nombre": nombre}, "resultados": RESULTADOS,
+                  "filas": _datos(), "error": _cache["error"], "seg_lectura": _cache["seg_lectura"]})
 
 
 @app.route("/api/seguimiento", methods=["POST"])
 def api_guardar():
     d = request.get_json(force=True) or {}
     aid = str(d.get("AGENDA_ID", "")).strip()
-    if not aid or aid not in set(_agenda()["AGENDA_ID"]):
+    ag = _agenda()
+    if not aid or ag is None or aid not in set(ag["AGENDA_ID"]):
         return _json({"error": "OQ no encontrada"}, 400)
     res = d.get("RESULTADO") or "Pendiente"
     if res not in RESULTADOS:
@@ -251,8 +277,13 @@ def api_guardar():
 
 @app.route("/api/recargar", methods=["POST"])
 def api_recargar():
-    _cache["agenda"] = None
+    _cache["t"] = 0
+    _agenda()
     return _json({"ok": True})
+
+
+# empezar a leer SharePoint nada más arrancar el backend
+threading.Thread(target=_refrescar, daemon=True).start()
 
 
 @app.route("/recurso/<path:nombre>")

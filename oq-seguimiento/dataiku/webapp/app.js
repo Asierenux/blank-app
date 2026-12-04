@@ -190,13 +190,22 @@
   };
 
   // ---------- carga
+  var t0 = Date.now();
   function carga() {
-    return fetch(URL('/api/datos')).then(function (r) { return r.json(); }).then(function (d) {
+    return fetch(URL('/api/datos')).then(function (r) {
+      return r.json().catch(function () { throw new Error('el backend respondió ' + r.status + ' (mira la pestaña Log)'); })
+        .then(function (d) { d._status = r.status; return d; });
+    }).then(function (d) {
+      if (d._status === 202 || d.cargando) {
+        $('lista').innerHTML = '<div class="vacio">Leyendo la lista de SharePoint… ' + Math.round((Date.now() - t0) / 1000) + ' s</div>';
+        return new Promise(function (ok) { setTimeout(ok, 2000); }).then(carga);
+      }
+      if (!d.filas) throw new Error(d.error || 'sin datos');
       S.filas = d.filas; S.hoy = d.hoy; S.usuario = d.usuario || {}; S.resultados = d.resultados;
       if (!S.lunes) S.lunes = lunesDe(S.hoy);
       $('usuario').textContent = (S.usuario.nombre || S.usuario.login || 'Usuario') + ' · Seguimiento';
       pinta();
-    }).catch(function (e) { $('lista').innerHTML = '<div class="vacio">No se han podido cargar los datos (' + esc(e.message) + '). Revisa que el dataset oq_agenda esté construido.</div>'; });
+    }).catch(function (e) { $('lista').innerHTML = '<div class="vacio">No se han podido cargar los datos de SharePoint.<br><small>' + esc(e.message) + '</small></div>'; });
   }
   carga();
 })();
