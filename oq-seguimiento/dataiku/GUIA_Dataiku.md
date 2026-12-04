@@ -25,7 +25,8 @@ Excel ──(flujo cada 2 h)──► Lista OQ_Agenda ──► página SharePoi
 
 ## 2. Carpetas
 En el Flow, **+ Dataset → Folder** (nombres exactos):
-- `oq_seguimiento` → vacía. Aquí guarda la webapp lo que rellenan los talleres (`seguimiento.csv` y `historial.csv`).
+- `oq_seguimiento` → vacía. Aquí guarda la webapp lo que rellenan los talleres en cada paso (`seguimiento.csv` y `historial.csv`)
+  y el **resultado final de cada OQ** que pone el emisor (`cierre.csv` y `cierre_historial.csv`).
 - `oq_recursos` → sube `logo_michelin_blanco.png`, `BIB-Bold.ttf`, `NotoSans-Regular.ttf`, `NotoSans-Bold.ttf`. El fondo de la cabecera (zigzag + "M", como en CAB) ya va dentro del CSS; para que sea idéntico, descarga `patron.webp` de la carpeta de la app de CAB y súbelo aquí con ese mismo nombre. Opcional.
 
 Si creaste antes `oq_excel`, la receta y `oq_agenda` (plan B), puedes borrarlos.
@@ -41,6 +42,12 @@ Si creaste antes `oq_excel`, la receta y `oq_agenda` (plan B), puedes borrarlos.
 - Lo que se guarda desde la webapp queda en `oq_seguimiento` y **manda sobre lo de SharePoint** en la webapp.
 - De momento **no se escribe de vuelta en la lista**: lo guardado en Dataiku no se ve en la página de SharePoint.
 - La lectura de la lista se refresca cada 2 minutos.
+
+## 4b. Resultado final de la OQ
+- Cada paso (taller) registra su seguimiento, resultado y comentario en la ficha (bloque 1).
+- El bloque 3 de la ficha muestra el **recorrido completo** de la OQ (todos sus pasos y comentarios) y el **resultado final**:
+  resultado (Éxito / Parcial / No éxito / Anulada), decisión y conclusión. Lo cierra el emisor; vale para todas las versiones de la OQ.
+- En las tarjetas aparece la etiqueta **FINAL · resultado** y en *Análisis* hay «Resultado final de las OQ», «Decisiones» y «Pendientes de cierre».
 
 ## 5. Dar acceso a los talleres
 - *Project → Permissions*: **Read dashboards** si les das la app dentro de un dashboard, o **Read project content**

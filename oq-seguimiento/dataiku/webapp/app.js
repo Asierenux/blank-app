@@ -83,7 +83,7 @@
     if (f.COMENTARIOS) h += '<div class="com" style="border-left-color:' + c + '"><i style="color:' + c + '">COMENTARIO DE ' + esc(f.TALLER) + (f.SEGUIDO_POR ? ' · ' + esc(f.SEGUIDO_POR) : '') + '</i>' + esc(f.COMENTARIOS) + '</div>';
     if (f.PASO_ANTERIOR) h += '<div class="ant"><i>PASO ANTERIOR</i>' + esc(f.PASO_ANTERIOR) + '</div>';
     h += '</div><div class="c3"><div>' + esc(f.SOLICITANTE) + '</div>' + (f.CODIGOS ? '<div class="cod">Cód. ' + esc(f.CODIGOS) + '</div>' : '') + '</div>' +
-      '<div class="c4"><span class="st ' + cls(e) + '">' + (ICONO[e] || '') + ' ' + esc(e) + '</span>' + (f.FECHA_PREVISTA === S.hoy ? '<span class="hoyb">Hoy</span>' : '') + '</div></div>';
+      '<div class="c4"><span class="st ' + cls(e) + '">' + (ICONO[e] || '') + ' ' + esc(e) + '</span>' + finBadge(f) + (f.FECHA_PREVISTA === S.hoy ? '<span class="hoyb">Hoy</span>' : '') + '</div></div>';
     return h;
   }
   function porDia(fs, desc) {
@@ -171,13 +171,15 @@
     var pS = pct(tot.seg, tot.pas), pR = pct(tot.conRes, tot.pas), pE = pct(tot.exito, tot.conRes);
     var sinCerrar = fs.filter(function (f) { return f.FECHA_PREVISTA && f.FECHA_PREVISTA < S.hoy && f.ESTADO !== 'Vencida' && resDe(f) === 'Sin resultado'; })
       .sort(function (a, b) { return a.FECHA_PREVISTA < b.FECHA_PREVISTA ? -1 : 1; });
+    var fin = finales(fs);
     var h = '<div class="an-kpis">' +
       '<div class="ak"><b>' + tot.n + '</b><span>OQ en el periodo</span></div>' +
       '<div class="ak ok"><b>' + pc(pS) + '</b><span>Seguidas (de ' + tot.pas + ' con fecha pasada)</span></div>' +
       '<div class="ak ' + (pR !== null && pR < 50 ? 'ko' : 'az') + '"><b>' + pc(pR) + '</b><span>Con resultado (trazabilidad para el emisor)</span></div>' +
       '<div class="ak ok"><b>' + pc(pE) + '</b><span>Éxito sobre las que tienen resultado</span></div>' +
       '<div class="ak"><b>' + (tot.retMed === null ? '–' : (tot.retMed > 0 ? '+' : '') + tot.retMed + ' d') + '</b><span>Desfase medio seguimiento vs. prevista</span></div>' +
-      '<div class="ak ' + (tot.ven ? 'ko' : '') + '"><b>' + tot.ven + '</b><span>Vencidas sin seguir</span></div></div>';
+      '<div class="ak ' + (tot.ven ? 'ko' : '') + '"><b>' + tot.ven + '</b><span>Vencidas sin seguir</span></div>' +
+      '<div class="ak fin-k"><b>' + fin.cerr + ' / ' + fin.n + '</b><span>OQ cerradas con resultado final (' + pc(pct(fin.cerr, fin.n)) + ')</span></div></div>';
     // evolución mensual
     var m = {}; fs.forEach(function (f) { if (!f.FECHA_PREVISTA) return; var k = f.FECHA_PREVISTA.slice(0, 7), r = f.ESTADO === 'Vencida' ? 'Vencida' : resDe(f); m[k] = m[k] || { n: 0 }; m[k].n++; m[k][r] = (m[k][r] || 0) + 1; });
     var ks = Object.keys(m).sort().slice(-12), mx = Math.max.apply(null, ks.map(function (k) { return m[k].n; }).concat([1]));
@@ -205,12 +207,41 @@
     h += '<div class="an-card ancho"><h4>Por taller</h4>' + tablaGrupo(grupo(fs, function (f) { return f.TALLER || '—'; }).sort(function (a, b) { return a.k < b.k ? -1 : 1; }), 'Taller') + '</div>';
     // solicitantes
     h += '<div class="an-card ancho"><h4>Por solicitante <small>¿reciben resultado de sus OQ?</small></h4>' + tablaGrupo(grupo(fs, function (f) { return (f.SOLICITANTE || '—').trim().replace(/\s+/g, ' ').replace(/\.\s*/g, '. ').trim().toUpperCase(); }).sort(function (a, b) { return b.n - a.n; }).slice(0, 15), 'Solicitante') + '</div>';
+    // resultado final por OQ
+    h += '<div class="an-card"><h4>Resultado final de las OQ <small>' + fin.n + ' OQ · lo cierra el emisor</small></h4>' + apila(fin.c, fin.n || 1) +
+      '<div class="hb-lista">' + Object.keys(RES_COL).map(function (k) {
+        var et = k === 'Sin resultado' ? 'Sin cerrar' : k;
+        return '<div class="hb"><span class="hb-k"><i class="pto" style="background:' + RES_COL[k] + '"></i>' + et + '</span><b>' + (fin.c[k] || 0) + '</b><span class="hb-p">' + pc(pct(fin.c[k] || 0, fin.n)) + '</span></div>';
+      }).join('') + '</div></div>';
+    var dec = {}; fin.lista.forEach(function (o) { if (o.c && o.c.DECISION) dec[o.c.DECISION] = (dec[o.c.DECISION] || 0) + 1; });
+    var dk = Object.keys(dec).sort(function (a, b) { return dec[b] - dec[a]; }), dm = dk.length ? dec[dk[0]] : 1;
+    h += '<div class="an-card"><h4>Decisiones tomadas <small>OQ cerradas</small></h4>' + (dk.length ? dk.map(function (k) {
+      return '<div class="hbar dec"><span class="hb-k">' + esc(k) + '</span><div class="hb-b"><i style="width:' + (100 * dec[k] / dm) + '%"></i></div><b>' + dec[k] + '</b><span></span></div>';
+    }).join('') : '<div class="vacio">Aún no hay OQ cerradas con decisión.</div>') + '</div>';
+    var pc2 = fin.lista.filter(function (o) { return !o.c && o.terminada; }).sort(function (a, b) { return a.ult < b.ult ? -1 : 1; });
+    h += '<div class="an-card ancho"><h4>Pendientes de cierre <small>' + pc2.length + ' OQ con todos sus pasos seguidos y sin resultado final · pulsa para cerrar</small></h4>' +
+      (pc2.length ? '<table class="tabla clic"><tr><th>OQ</th><th>Último paso</th><th>Pasos</th><th>Motivo</th><th>Solicitante</th></tr>' + pc2.slice(0, 25).map(function (o) {
+        var u = o.pasos[o.pasos.length - 1];
+        return '<tr data-id="' + esc(u.AGENDA_ID) + '"><td style="white-space:nowrap"><b>' + esc(o.oq) + '</b></td><td style="white-space:nowrap">' + dmy(o.ult) + '</td><td>' +
+          o.pasos.map(function (p) { return '<span class="st ' + cls(p.ESTADO) + '" title="' + esc(p.TALLER) + '">' + esc(p.TALLER || '—') + '</span>'; }).join(' ') + '</td><td>' + esc(u.MOTIVO || u.NOMBRE) + '</td><td>' + esc(u.SOLICITANTE) + '</td></tr>';
+      }).join('') + '</table>' + (pc2.length > 25 ? '<p class="cnt">… y ' + (pc2.length - 25) + ' más.</p>' : '') : '<div class="vacio">No hay OQ pendientes de cierre.</div>') + '</div>';
     // pendientes de cerrar
     h += '<div class="an-card ancho"><h4>Seguidas sin resultado <small>' + sinCerrar.length + ' OQ · las más antiguas primero · pulsa para completar</small></h4>' +
       (sinCerrar.length ? '<table class="tabla clic"><tr><th>OQ</th><th>Prevista</th><th>Taller</th><th>Motivo</th><th>Solicitante</th></tr>' + sinCerrar.slice(0, 25).map(function (f) {
         return '<tr data-id="' + esc(f.AGENDA_ID) + '"><td style="white-space:nowrap"><b>' + esc(f.OQ_ID) + '</b></td><td>' + dmy(f.FECHA_PREVISTA) + '</td><td>' + esc(f.TALLER) + '</td><td>' + esc(f.MOTIVO || f.NOMBRE) + '</td><td>' + esc(f.SOLICITANTE) + '</td></tr>';
       }).join('') + '</table>' + (sinCerrar.length > 25 ? '<p class="cnt">… y ' + (sinCerrar.length - 25) + ' más.</p>' : '') : '<div class="vacio">Todas las OQ seguidas tienen resultado.</div>') + '</div></div>';
     return h + '<p class="cnt" style="margin-top:12px">Se aplican los filtros de taller y paso de arriba. Los datos completos están en la carpeta oq_seguimiento.</p>';
+  }
+  function finales(fs) {
+    var g = {};
+    fs.forEach(function (f) { (g[f.OQ_BASE] = g[f.OQ_BASE] || []).push(f); });
+    var lista = Object.keys(g).map(function (k) {
+      var ps = pasosDe(k), c = S.cierres[k];
+      var ult = ps.reduce(function (m, p) { return p.FECHA_PREVISTA > m ? p.FECHA_PREVISTA : m; }, '');
+      return { oq: k, pasos: ps, c: c, ult: ult, terminada: ps.every(function (p) { return p.ESTADO !== 'Pendiente' && p.ESTADO !== 'Vencida'; }) };
+    }), c = {};
+    lista.forEach(function (o) { var r = o.c ? o.c.RESULTADO_FINAL : 'Sin resultado'; c[r] = (c[r] || 0) + 1; });
+    return { lista: lista, n: lista.length, cerr: lista.filter(function (o) { return o.c; }).length, c: c };
   }
   function leyenda(c) { return '<div class="ley">' + Object.keys(c).map(function (k) { return '<span><i class="pto" style="background:' + c[k] + '"></i>' + k + '</span>'; }).join('') + '</div>'; }
   function tablaGrupo(gs, nombre) {
@@ -255,6 +286,7 @@
       (f.ACTUALIZADO_EN ? dato('ÚLTIMO CAMBIO', f.ACTUALIZADO_EN + ' · ' + f.ACTUALIZADO_POR) : '');
     if (extra) d += '<div class="sub-t">Más datos</div><div class="rejilla-d">' + extra + '</div>';
     $('detalle').innerHTML = d + '</div>';
+    S.editCierre = false; S.cf = null; pintaCierre(f); document.querySelector('.ficha-cuerpo').scrollTop = 0;
     $('eSeguido').checked = f.SEGUIDO === 'Sí';
     $('eFecha').value = f.FECHA_SEGUIMIENTO || '';
     $('eComentarios').value = f.COMENTARIOS || '';
@@ -294,6 +326,81 @@
       .then(function () { $('bGuardar').disabled = false; });
   };
 
+  // ---------- resultado final de la OQ (cierre por el emisor)
+  function pasosDe(oq) {
+    return S.filas.filter(function (x) { return x.OQ_BASE === oq; }).sort(function (a, b) {
+      return (a.OQ_ID + '#' + ('00' + parseInt(a.N_EJECUCION || 1, 10)).slice(-3)) < (b.OQ_ID + '#' + ('00' + parseInt(b.N_EJECUCION || 1, 10)).slice(-3)) ? -1 : 1;
+    });
+  }
+  function finBadge(f) {
+    var c = S.cierres && S.cierres[f.OQ_BASE];
+    return c ? '<span class="fin r-' + cls(c.RESULTADO_FINAL) + '" title="Resultado final de la OQ">FINAL · ' + esc(c.RESULTADO_FINAL) + '</span>' : '';
+  }
+  function pintaCierre(f) {
+    var oq = f.OQ_BASE, c = S.cierres[oq], pasos = pasosDe(oq);
+    var h = '<div class="bloque-cab"><span class="num">3</span><h3>Resultado final de la OQ ' + esc(oq) + '</h3>' +
+      '<span class="cab-nota">Lo cierra el emisor cuando todos los pasos han terminado</span></div><div class="bloque-in cierre-in">';
+    // recorrido: todos los pasos / talleres de la OQ con su comentario
+    h += '<div class="recorrido-oq"><div class="sub-t">Recorrido de la OQ · ' + pasos.length + (pasos.length === 1 ? ' paso' : ' pasos') + '</div>' + pasos.map(function (p, i) {
+      var col = colorTaller(p.TALLER);
+      return '<div class="rp' + (p.AGENDA_ID === f.AGENDA_ID ? ' actual' : '') + '" data-id="' + esc(p.AGENDA_ID) + '"><div class="eje"><span class="pt" style="background:' + col + '">' + (i + 1) + '</span><span class="ln"></span></div>' +
+        '<div class="rp-tx"><div class="rp-t"><b>' + esc(p.TALLER || '—') + '</b><span class="rp-oq">' + esc(p.OQ_ID) + '</span><span class="st ' + cls(p.ESTADO) + '">' + (ICONO[p.ESTADO] || '') + ' ' + esc(p.ESTADO) + '</span></div>' +
+        '<small>Prevista ' + (dmy(p.FECHA_PREVISTA) || 'sin fecha') + (p.FECHA_SEGUIMIENTO ? ' · seguida ' + dmy(p.FECHA_SEGUIMIENTO) : '') + (p.SEGUIDO_POR ? ' · ' + esc(p.SEGUIDO_POR) : '') + '</small>' +
+        (p.COMENTARIOS ? '<p>' + esc(p.COMENTARIOS) + '</p>' : '') + '</div></div>';
+    }).join('') + '</div>';
+    // cierre
+    h += '<div class="cierre-zona">';
+    if (c && !S.editCierre) {
+      h += '<div class="cz r-' + cls(c.RESULTADO_FINAL) + '"><i>RESULTADO FINAL</i><b>' + (ICONO[c.RESULTADO_FINAL] || '') + ' ' + esc(c.RESULTADO_FINAL) + '</b>' +
+        (c.DECISION ? '<div class="cz-dec">Decisión: <b>' + esc(c.DECISION) + '</b></div>' : '') +
+        (c.CONCLUSION ? '<p>' + esc(c.CONCLUSION) + '</p>' : '') +
+        '<small>Cerrada el ' + dmy(c.FECHA_CIERRE) + (c.CERRADO_POR ? ' por ' + esc(c.CERRADO_POR) : '') + '</small></div>' +
+        '<div class="acciones"><button type="button" class="sec" id="cEditar">Editar el cierre</button></div>';
+    } else {
+      var pend = pasos.filter(function (p) { return p.ESTADO === 'Pendiente' || p.ESTADO === 'Vencida'; }).length;
+      if (!S.cf) S.cf = {};
+      h += (pend ? '<div class="nota-av">Quedan <b>' + pend + '</b> ' + (pend === 1 ? 'paso sin seguir' : 'pasos sin seguir') + '. Puedes cerrar igualmente si ya tienes la conclusión.</div>' : '') +
+        '<div class="campo"><label>Resultado final</label><div class="resultados" id="cRes">' + S.resFin.map(function (r) {
+          return '<button type="button" class="r-' + cls(r) + (S.cf.res === r ? ' on' : '') + '" data-r="' + r + '">' + (ICONO[r] || '') + ' ' + r + '</button>';
+        }).join('') + '</div></div>' +
+        '<div class="campo"><label>Decisión</label><div class="decs" id="cDec">' + S.decisiones.map(function (r) {
+          return '<button type="button" class="' + (S.cf.dec === r ? 'on' : '') + '" data-d="' + esc(r) + '">' + esc(r) + '</button>';
+        }).join('') + '</div></div>' +
+        '<div class="campo"><label>Conclusión</label><textarea id="cCon" rows="3" placeholder="Qué se ha concluido de la OQ, datos, próximos pasos…">' + esc(S.cf.con || '') + '</textarea></div>' +
+        '<div class="fila2"><div class="campo"><label>Fecha de cierre</label><input type="date" id="cFecha" value="' + esc(S.cf.fecha || S.hoy) + '"></div>' +
+        '<div class="campo"><label>Cerrado por</label><input type="text" id="cPor" value="' + esc(S.cf.por || S.usuario.nombre || '') + '"></div></div>' +
+        '<div class="acciones">' + (c ? '<button type="button" class="sec rojo" id="cReabrir">Reabrir OQ</button><button type="button" class="sec" id="cCancel">Cancelar</button>' : '') +
+        '<button type="button" class="pri" id="cGuardar">Cerrar la OQ</button></div><div class="aviso" id="cAviso"></div>';
+    }
+    $('cierre').innerHTML = h + '</div></div>';
+  }
+  function cfDesdeCierre(c) { S.cf = c ? { res: c.RESULTADO_FINAL, dec: c.DECISION, con: c.CONCLUSION, fecha: c.FECHA_CIERRE, por: c.CERRADO_POR } : {}; }
+  function leeCf() { if ($('cCon')) { S.cf.con = $('cCon').value; S.cf.fecha = $('cFecha').value; S.cf.por = $('cPor').value; } }
+  $('cierre').onclick = function (e) {
+    var f = S.sel; if (!f) return;
+    var rp = e.target.closest('.rp[data-id]');
+    if (rp && rp.dataset.id !== f.AGENDA_ID) { abre(rp.dataset.id); return; }
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'cEditar') { cfDesdeCierre(S.cierres[f.OQ_BASE]); S.editCierre = true; pintaCierre(f); return; }
+    if (b.id === 'cCancel') { S.editCierre = false; pintaCierre(f); return; }
+    if (b.dataset.r) { leeCf(); S.cf.res = b.dataset.r; pintaCierre(f); return; }
+    if (b.dataset.d) { leeCf(); S.cf.dec = S.cf.dec === b.dataset.d ? '' : b.dataset.d; pintaCierre(f); return; }
+    if (b.id === 'cGuardar' || b.id === 'cReabrir') {
+      leeCf();
+      var reabrir = b.id === 'cReabrir';
+      if (!reabrir && !S.cf.res) { $('cAviso').style.color = 'var(--ko)'; $('cAviso').textContent = 'Elige el resultado final.'; return; }
+      if (reabrir && !confirm('¿Reabrir la OQ ' + f.OQ_BASE + '? Se borrará su resultado final (queda en el historial).')) return;
+      b.disabled = true; $('cAviso').style.color = 'var(--soft)'; $('cAviso').textContent = 'Guardando…';
+      var cuerpo = reabrir ? { OQ: f.OQ_BASE, RESULTADO_FINAL: '' } :
+        { OQ: f.OQ_BASE, RESULTADO_FINAL: S.cf.res, DECISION: S.cf.dec || '', CONCLUSION: S.cf.con || '', FECHA_CIERRE: S.cf.fecha || S.hoy, CERRADO_POR: S.cf.por || '' };
+      fetch(URL('/api/cierre'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Error'); return j; }); })
+        .then(function () { return carga(); })
+        .then(function () { S.editCierre = false; S.cf = {}; pintaCierre(S.sel); })
+        .catch(function (err) { $('cAviso').style.color = 'var(--ko)'; $('cAviso').textContent = 'No se ha podido guardar: ' + err.message; b.disabled = false; });
+    }
+  };
+
   // ---------- carga
   var t0 = Date.now();
   function carga() {
@@ -306,7 +413,7 @@
         return new Promise(function (ok) { setTimeout(ok, 2000); }).then(carga);
       }
       if (!d.filas) throw new Error(d.error || 'sin datos');
-      S.filas = d.filas; S.hoy = d.hoy; S.usuario = d.usuario || {}; S.resultados = d.resultados;
+      S.filas = d.filas; S.hoy = d.hoy; S.usuario = d.usuario || {}; S.resultados = d.resultados; S.cierres = d.cierres || {}; S.resFin = d.resultados_finales || ['Éxito', 'Parcial', 'No éxito', 'Anulada']; S.decisiones = d.decisiones || [];
       if (!S.lunes) S.lunes = lunesDe(S.hoy);
       $('usuario').textContent = (S.usuario.nombre || S.usuario.login || 'Usuario') + ' · Seguimiento';
       pinta();

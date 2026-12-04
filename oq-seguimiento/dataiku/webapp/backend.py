@@ -8,6 +8,8 @@ Usa:
   carpeta  "oq_seguimiento" -> aquí se guarda lo que rellenan los talleres:
                                  seguimiento.csv  (estado actual, una fila por AGENDA_ID)
                                  historial.csv    (cada guardado, con quién y cuándo)
+                                 cierre.csv       (resultado final de cada OQ, una fila por OQ, lo pone el emisor)
+                                 cierre_historial.csv
   carpeta  "oq_recursos"    -> logo y fuentes de marca (logo_michelin_blanco.png, BIB-Bold.ttf,
                                NotoSans-Regular.ttf, NotoSans-Bold.ttf). Opcional.
 """
@@ -32,6 +34,13 @@ HIST_CSV = "historial.csv"
 COLS_SEG = ["AGENDA_ID", "SEGUIDO", "FECHA_SEGUIMIENTO", "SEGUIDO_POR", "RESULTADO", "COMENTARIOS",
             "ACTUALIZADO_POR", "ACTUALIZADO_EN"]
 RESULTADOS = ["Pendiente", "Éxito", "Parcial", "No éxito", "Anulada"]
+# resultado final de la OQ completa (todas sus ejecuciones / pasos), lo cierra el emisor
+CIERRE_CSV = "cierre.csv"
+CIERRE_HIST_CSV = "cierre_historial.csv"
+COLS_CIERRE = ["OQ", "RESULTADO_FINAL", "DECISION", "CONCLUSION", "FECHA_CIERRE", "CERRADO_POR",
+               "ACTUALIZADO_POR", "ACTUALIZADO_EN"]
+RESULTADOS_FINALES = ["Éxito", "Parcial", "No éxito", "Anulada"]
+DECISIONES = ["Generalizar / aplicar", "Repetir con cambios", "Seguir en observación", "Descartar", "Otra"]
 REFRESCO_SEG = 120  # segundos que se cachea la lectura de SharePoint
 
 _lock = threading.Lock()
@@ -183,6 +192,18 @@ def _seguimiento():
     return _leer_csv(dataiku.Folder(CARPETA_SEGUIMIENTO), SEG_CSV, COLS_SEG)
 
 
+def _oq_base(oq):
+    """OQ26269-2 -> OQ26269 (el cierre vale para la OQ, sea cual sea la versión)."""
+    import re
+    m = re.match(r"\s*(OQ\s*\d+)", str(oq or ""), re.I)
+    return m.group(1).upper().replace(" ", "") if m else str(oq or "").strip()
+
+
+def _cierres():
+    c = _leer_csv(dataiku.Folder(CARPETA_SEGUIMIENTO), CIERRE_CSV, COLS_CIERRE)
+    return {r["OQ"]: r for r in c.to_dict("records") if r.get("OQ")}
+
+
 def _hoy():
     return pd.Timestamp.now(tz=ZONA).strftime("%Y-%m-%d")
 
@@ -216,6 +237,7 @@ def _datos():
         r["SEGUIDO"] = r.get("SEGUIDO") or "No"
         r["RESULTADO"] = r.get("RESULTADO") if r.get("RESULTADO") in RESULTADOS else "Pendiente"
         r["ESTADO"] = _estado(r, hoy)
+        r["OQ_BASE"] = _oq_base(r.get("OQ_ID"))
         filas.append(r)
     # paso anterior: la ejecución anterior de la misma OQ
     por_id = {f["AGENDA_ID"]: f for f in filas}
@@ -239,6 +261,7 @@ def api_datos():
         return _json({"cargando": not _cache["error"], "error": _cache["error"]}, 202 if not _cache["error"] else 500)
     login, nombre = _usuario()
     return _json({"hoy": _hoy(), "usuario": {"login": login, "nombre": nombre}, "resultados": RESULTADOS,
+                  "resultados_finales": RESULTADOS_FINALES, "decisiones": DECISIONES, "cierres": _cierres(),
                   "filas": _datos(), "error": _cache["error"], "seg_lectura": _cache["seg_lectura"]})
 
 
@@ -272,6 +295,39 @@ def api_guardar():
         hist = _leer_csv(carpeta, HIST_CSV, COLS_SEG)
         hist = pd.concat([hist, pd.DataFrame([fila])], ignore_index=True)
         _escribir_csv(carpeta, HIST_CSV, hist)
+    return _json({"ok": True, "fila": fila})
+
+
+@app.route("/api/cierre", methods=["POST"])
+def api_cierre():
+    """Resultado final de la OQ completa. RESULTADO_FINAL vacío = reabrir (se borra el cierre)."""
+    d = request.get_json(force=True) or {}
+    oq = _oq_base(d.get("OQ"))
+    ag = _agenda()
+    if not oq or ag is None or oq not in set(ag["OQ_ID"].map(_oq_base)):
+        return _json({"error": "OQ no encontrada"}, 400)
+    res = str(d.get("RESULTADO_FINAL") or "")
+    if res and res not in RESULTADOS_FINALES:
+        return _json({"error": "Resultado final no válido"}, 400)
+    login, nombre = _usuario()
+    fila = {
+        "OQ": oq, "RESULTADO_FINAL": res,
+        "DECISION": str(d.get("DECISION") or "")[:200] if res else "",
+        "CONCLUSION": str(d.get("CONCLUSION") or "")[:4000] if res else "",
+        "FECHA_CIERRE": (str(d.get("FECHA_CIERRE") or "")[:10] or _hoy()) if res else "",
+        "CERRADO_POR": str(d.get("CERRADO_POR") or nombre)[:200] if res else "",
+        "ACTUALIZADO_POR": login or nombre,
+        "ACTUALIZADO_EN": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    carpeta = dataiku.Folder(CARPETA_SEGUIMIENTO)
+    with _lock:
+        c = _leer_csv(carpeta, CIERRE_CSV, COLS_CIERRE)
+        c = c[c["OQ"] != oq]
+        if res:
+            c = pd.concat([c, pd.DataFrame([fila])], ignore_index=True)
+        _escribir_csv(carpeta, CIERRE_CSV, c)
+        h = _leer_csv(carpeta, CIERRE_HIST_CSV, COLS_CIERRE)
+        _escribir_csv(carpeta, CIERRE_HIST_CSV, pd.concat([h, pd.DataFrame([fila])], ignore_index=True))
     return _json({"ok": True, "fila": fila})
 
 
