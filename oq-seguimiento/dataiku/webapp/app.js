@@ -338,6 +338,7 @@
   }
   function pintaCierre(f) {
     var oq = f.OQ_BASE, c = S.cierres[oq], pasos = pasosDe(oq);
+    if (!oq) oq = f.AGENDA_ID;
     var h = '<div class="bloque-cab"><span class="num">3</span><h3>Resultado final de la OQ ' + esc(oq) + '</h3>' +
       '<span class="cab-nota">Lo cierra el emisor cuando todos los pasos han terminado</span></div><div class="bloque-in cierre-in">';
     // recorrido: todos los pasos / talleres de la OQ con su comentario
@@ -349,7 +350,7 @@
         (p.COMENTARIOS ? '<p>' + esc(p.COMENTARIOS) + '</p>' : '') + '</div></div>';
     }).join('') + '</div>';
     // cierre
-    h += '<div class="cierre-zona">';
+    h += '<div class="cierre-zona">' + (S.backendViejo ? '<div class="nota-av" style="background:var(--kobg);color:var(--ko)">Falta actualizar la pestaña <b>Python</b> de la webapp y pulsar <b>Restart backend</b>: sin eso el cierre no se puede guardar.</div>' : '');
     if (c && !S.editCierre) {
       h += '<div class="cz r-' + cls(c.RESULTADO_FINAL) + '"><i>RESULTADO FINAL</i><b>' + (ICONO[c.RESULTADO_FINAL] || '') + ' ' + esc(c.RESULTADO_FINAL) + '</b>' +
         (c.DECISION ? '<div class="cz-dec">Decisión: <b>' + esc(c.DECISION) + '</b></div>' : '') +
@@ -413,7 +414,11 @@
         return new Promise(function (ok) { setTimeout(ok, 2000); }).then(carga);
       }
       if (!d.filas) throw new Error(d.error || 'sin datos');
-      S.filas = d.filas; S.hoy = d.hoy; S.usuario = d.usuario || {}; S.resultados = d.resultados; S.cierres = d.cierres || {}; S.resFin = d.resultados_finales || ['Éxito', 'Parcial', 'No éxito', 'Anulada']; S.decisiones = d.decisiones || [];
+      S.filas = d.filas; S.hoy = d.hoy; S.usuario = d.usuario || {}; S.resultados = d.resultados; S.cierres = d.cierres || {}; S.resFin = d.resultados_finales || ['Éxito', 'Parcial', 'No éxito', 'Anulada'];
+      S.decisiones = d.decisiones || ['Generalizar / aplicar', 'Repetir con cambios', 'Seguir en observación', 'Descartar', 'Otra'];
+      S.backendViejo = !d.resultados_finales;
+      // OQ26269-2 -> OQ26269 (por si el backend no lo envía)
+      S.filas.forEach(function (f) { if (!f.OQ_BASE) { var m = String(f.OQ_ID || '').match(/OQ\s*\d+/i); f.OQ_BASE = m ? m[0].replace(/\s/g, '').toUpperCase() : (f.OQ_ID || f.AGENDA_ID); } });
       if (!S.lunes) S.lunes = lunesDe(S.hoy);
       $('usuario').textContent = (S.usuario.nombre || S.usuario.login || 'Usuario') + ' · Seguimiento';
       pinta();
