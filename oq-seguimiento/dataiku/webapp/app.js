@@ -8,7 +8,8 @@
   var ICONO = { 'Pendiente': '○', 'Vencida': '!', 'Seguida': '✓', 'Éxito': '✓', 'Parcial': '◐', 'No éxito': '✕', 'Anulada': '⊘' };
 
   var S = { filas: [], hoy: '', usuario: {}, resultados: [], vista: 'semana', lunes: null, taller: 'Todos', paso: '', q: '', sel: null, res: 'Pendiente' };
-  try { S.taller = localStorage.getItem('oq_taller') || 'Todos'; S.paso = localStorage.getItem('oq_paso') || ''; } catch (e) {}
+  try { S.taller = localStorage.getItem('oq_taller') || 'Todos'; S.paso = localStorage.getItem('oq_paso') || ''; S.periodo = localStorage.getItem('oq_periodo') || ''; } catch (e) {}
+  S.periodo = S.periodo || 'anio';
 
   var $ = function (id) { return document.getElementById(id); };
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -33,7 +34,7 @@
   (function fondo(nombres) {
     if (!nombres.length) return;
     var im = new Image(), u = URL('/recurso/' + nombres[0]);
-    im.onload = function () { document.querySelector('.hero').style.setProperty('--patron', 'url("' + u + '")'); };
+    im.onload = function () { document.documentElement.style.setProperty('--patron', 'url("' + u + '")'); };
     im.onerror = function () { fondo(nombres.slice(1)); };
     im.src = u;
   })(['patron.webp', 'fondo_cabecera.png', 'fondo_cabecera.jpg', 'fondo_cabecera.svg']);
@@ -122,43 +123,138 @@
       var inp = $('q'); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
       inp.oninput = function () { S.q = inp.value; pinta(); };
     } else {
-      $('barra').innerHTML = '<span class="tit">Análisis por taller</span>';
+      $('barra').innerHTML = '<span class="tit">Análisis</span><div class="seg" id="per">' +
+        [['3m', 'Últimos 3 meses'], ['anio', 'Este año'], ['todo', 'Todo']].map(function (p) { return '<button data-p="' + p[0] + '" class="' + (S.periodo === p[0] ? 'on' : '') + '">' + p[1] + '</button>'; }).join('') + '</div>';
       $('lista').innerHTML = analisis(fs);
+      $('per').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.periodo = b.dataset.p; try { localStorage.setItem('oq_periodo', S.periodo); } catch (x) {} pinta(); };
     }
   }
-  function analisis(fs) {
-    var t = {};
+  // ---------- análisis
+  var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var RES_COL = { 'Éxito': '#12926A', 'Parcial': '#E08A00', 'No éxito': '#D93A2B', 'Anulada': '#8A8FA3', 'Sin resultado': '#D0D5DD' };
+  var CON_RES = ['Éxito', 'Parcial', 'No éxito'];
+  function dias(a, b) { return Math.round((Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10)) - Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10))) / 864e5); }
+  function pct(a, b) { return b ? Math.round(100 * a / b) : null; }
+  function pc(v) { return v === null ? '–' : v + '%'; }
+  function resDe(f) { return CON_RES.concat(['Anulada']).indexOf(f.RESULTADO) >= 0 ? f.RESULTADO : 'Sin resultado'; }
+  function apila(cuenta, total) {
+    return '<div class="stk">' + Object.keys(RES_COL).map(function (k) {
+      return cuenta[k] ? '<i style="width:' + (100 * cuenta[k] / total) + '%;background:' + RES_COL[k] + '" title="' + k + ': ' + cuenta[k] + '"></i>' : '';
+    }).join('') + '</div>';
+  }
+  function grupo(fs, clave) {
+    var g = {};
     fs.forEach(function (f) {
-      var k = f.TALLER || '—', a = t[k] = t[k] || { n: 0, pasadas: 0, seg: 0, ven: 0, exito: 0, conRes: 0 };
-      a.n++;
-      if (f.FECHA_PREVISTA && f.FECHA_PREVISTA < S.hoy) { a.pasadas++; if (f.SEGUIDO === 'Sí' || f.ESTADO !== 'Vencida') a.seg++; }
-      if (f.ESTADO === 'Vencida') a.ven++;
-      if (['Éxito', 'Parcial', 'No éxito'].indexOf(f.RESULTADO) >= 0) { a.conRes++; if (f.RESULTADO === 'Éxito') a.exito++; }
+      [].concat(clave(f)).forEach(function (k) {
+        if (!k) return;
+        var a = g[k] = g[k] || { k: k, n: 0, pas: 0, seg: 0, ven: 0, conRes: 0, exito: 0, ret: [], res: {} };
+        a.n++;
+        var pasada = f.FECHA_PREVISTA && f.FECHA_PREVISTA < S.hoy;
+        if (pasada) { a.pas++; if (f.ESTADO !== 'Vencida') a.seg++; }
+        if (f.ESTADO === 'Vencida') a.ven++;
+        var r = resDe(f); a.res[r] = (a.res[r] || 0) + 1;
+        if (pasada && CON_RES.indexOf(f.RESULTADO) >= 0) { a.conRes++; if (f.RESULTADO === 'Éxito') a.exito++; }
+        if (f.FECHA_SEGUIMIENTO && f.FECHA_PREVISTA) a.ret.push(dias(f.FECHA_PREVISTA, f.FECHA_SEGUIMIENTO));
+      });
     });
-    var filas = Object.keys(t).sort().map(function (k) {
-      var a = t[k], ps = a.pasadas ? Math.round(100 * a.seg / a.pasadas) : 0, pe = a.conRes ? Math.round(100 * a.exito / a.conRes) : null;
-      return '<tr><td><b>' + esc(k) + '</b></td><td>' + a.n + '</td><td>' + a.pasadas + '</td>' +
-        '<td><div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:' + ps + '%"></i></div>' + ps + '%</div></td>' +
-        '<td>' + a.ven + '</td><td>' + (pe === null ? '–' : pe + '% (' + a.conRes + ')') + '</td></tr>';
-    }).join('');
-    return '<table class="tabla"><tr><th>Taller</th><th>OQ</th><th>Con fecha pasada</th><th>% seguidas</th><th>Vencidas</th><th>% éxito (con resultado)</th></tr>' + filas + '</table>' +
-      '<p class="cnt" style="margin-top:12px">Se aplica el filtro de paso. Los datos completos están en la carpeta oq_seguimiento para analizarlos en Dataiku.</p>';
+    return Object.keys(g).map(function (k) { var a = g[k]; a.retMed = a.ret.length ? Math.round(10 * a.ret.reduce(function (x, y) { return x + y; }, 0) / a.ret.length) / 10 : null; return a; });
+  }
+  function enPeriodo(f) {
+    if (!f.FECHA_PREVISTA) return S.periodo === 'todo';
+    if (S.periodo === 'todo') return true;
+    if (S.periodo === 'anio') return f.FECHA_PREVISTA.slice(0, 4) === S.hoy.slice(0, 4);
+    return f.FECHA_PREVISTA >= suma(S.hoy, -91) && f.FECHA_PREVISTA <= S.hoy;
+  }
+  function analisis(todas) {
+    var fs = todas.filter(enPeriodo), tot = grupo(fs, function () { return 'T'; })[0];
+    if (!tot) return '<div class="vacio">No hay OQ en este periodo con los filtros elegidos.</div>';
+    var pS = pct(tot.seg, tot.pas), pR = pct(tot.conRes, tot.pas), pE = pct(tot.exito, tot.conRes);
+    var sinCerrar = fs.filter(function (f) { return f.FECHA_PREVISTA && f.FECHA_PREVISTA < S.hoy && f.ESTADO !== 'Vencida' && resDe(f) === 'Sin resultado'; })
+      .sort(function (a, b) { return a.FECHA_PREVISTA < b.FECHA_PREVISTA ? -1 : 1; });
+    var h = '<div class="an-kpis">' +
+      '<div class="ak"><b>' + tot.n + '</b><span>OQ en el periodo</span></div>' +
+      '<div class="ak ok"><b>' + pc(pS) + '</b><span>Seguidas (de ' + tot.pas + ' con fecha pasada)</span></div>' +
+      '<div class="ak ' + (pR !== null && pR < 50 ? 'ko' : 'az') + '"><b>' + pc(pR) + '</b><span>Con resultado (trazabilidad para el emisor)</span></div>' +
+      '<div class="ak ok"><b>' + pc(pE) + '</b><span>Éxito sobre las que tienen resultado</span></div>' +
+      '<div class="ak"><b>' + (tot.retMed === null ? '–' : (tot.retMed > 0 ? '+' : '') + tot.retMed + ' d') + '</b><span>Desfase medio seguimiento vs. prevista</span></div>' +
+      '<div class="ak ' + (tot.ven ? 'ko' : '') + '"><b>' + tot.ven + '</b><span>Vencidas sin seguir</span></div></div>';
+    // evolución mensual
+    var m = {}; fs.forEach(function (f) { if (!f.FECHA_PREVISTA) return; var k = f.FECHA_PREVISTA.slice(0, 7), r = f.ESTADO === 'Vencida' ? 'Vencida' : resDe(f); m[k] = m[k] || { n: 0 }; m[k].n++; m[k][r] = (m[k][r] || 0) + 1; });
+    var ks = Object.keys(m).sort().slice(-12), mx = Math.max.apply(null, ks.map(function (k) { return m[k].n; }).concat([1]));
+    var colM = Object.assign({ 'Vencida': '#7A1F14' }, RES_COL);
+    h += '<div class="an-grid"><div class="an-card ancho"><h4>Evolución mensual <small>OQ por mes y cómo han terminado</small></h4><div class="meses">' + ks.map(function (k) {
+      return '<div class="mes" title="' + m[k].n + ' OQ"><span class="mn">' + m[k].n + '</span><div class="col" style="height:' + (100 * m[k].n / mx) + '%">' +
+        ['Sin resultado', 'Anulada', 'No éxito', 'Parcial', 'Éxito', 'Vencida'].map(function (r) { return m[k][r] ? '<i style="flex:' + m[k][r] + ';background:' + colM[r] + '" title="' + r + ': ' + m[k][r] + '"></i>' : ''; }).join('') +
+        '</div><span class="ml">' + MESES[+k.slice(5, 7) - 1] + (k.slice(5, 7) === '01' || k === ks[0] ? ' ' + k.slice(2, 4) : '') + '</span></div>';
+    }).join('') + '</div>' + leyenda(colM) + '</div>';
+    // resultados
+    h += '<div class="an-card"><h4>Cómo han terminado <small>OQ con fecha pasada</small></h4>' + (function () {
+      var pas = fs.filter(function (f) { return f.FECHA_PREVISTA && f.FECHA_PREVISTA < S.hoy; }), c = {};
+      pas.forEach(function (f) { var r = resDe(f); c[r] = (c[r] || 0) + 1; });
+      return apila(c, pas.length || 1) + '<div class="hb-lista">' + Object.keys(RES_COL).map(function (k) {
+        return '<div class="hb"><span class="hb-k"><i class="pto" style="background:' + RES_COL[k] + '"></i>' + k + '</span><b>' + (c[k] || 0) + '</b><span class="hb-p">' + pc(pct(c[k] || 0, pas.length)) + '</span></div>';
+      }).join('') + '</div>';
+    })() + '</div>';
+    // puestos
+    var pu = grupo(fs, function (f) { return ['PREPARACION', 'CONFECCION', 'TERMINACION'].filter(function (p) { return util(f[p]); }).map(function (p) { return f[p].replace(/\s+/g, '').toUpperCase(); }); })
+      .sort(function (a, b) { return b.n - a.n; }).slice(0, 10), mp = pu.length ? pu[0].n : 1;
+    h += '<div class="an-card"><h4>Puestos con más OQ <small>top 10 · preparación, confección y terminación</small></h4>' + pu.map(function (a) {
+      return '<div class="hbar"><span class="hb-k">' + esc(a.k) + '</span><div class="hb-b"><i style="width:' + (100 * a.n / mp) + '%"></i></div><b>' + a.n + '</b><span class="hb-p">' + (a.conRes ? pc(pct(a.exito, a.conRes)) + ' éxito' : '') + '</span></div>';
+    }).join('') + '</div>';
+    // talleres
+    h += '<div class="an-card ancho"><h4>Por taller</h4>' + tablaGrupo(grupo(fs, function (f) { return f.TALLER || '—'; }).sort(function (a, b) { return a.k < b.k ? -1 : 1; }), 'Taller') + '</div>';
+    // solicitantes
+    h += '<div class="an-card ancho"><h4>Por solicitante <small>¿reciben resultado de sus OQ?</small></h4>' + tablaGrupo(grupo(fs, function (f) { return (f.SOLICITANTE || '—').trim().replace(/\s+/g, ' ').replace(/\.\s*/g, '. ').trim().toUpperCase(); }).sort(function (a, b) { return b.n - a.n; }).slice(0, 15), 'Solicitante') + '</div>';
+    // pendientes de cerrar
+    h += '<div class="an-card ancho"><h4>Seguidas sin resultado <small>' + sinCerrar.length + ' OQ · las más antiguas primero · pulsa para completar</small></h4>' +
+      (sinCerrar.length ? '<table class="tabla clic"><tr><th>OQ</th><th>Prevista</th><th>Taller</th><th>Motivo</th><th>Solicitante</th></tr>' + sinCerrar.slice(0, 25).map(function (f) {
+        return '<tr data-id="' + esc(f.AGENDA_ID) + '"><td style="white-space:nowrap"><b>' + esc(f.OQ_ID) + '</b></td><td>' + dmy(f.FECHA_PREVISTA) + '</td><td>' + esc(f.TALLER) + '</td><td>' + esc(f.MOTIVO || f.NOMBRE) + '</td><td>' + esc(f.SOLICITANTE) + '</td></tr>';
+      }).join('') + '</table>' + (sinCerrar.length > 25 ? '<p class="cnt">… y ' + (sinCerrar.length - 25) + ' más.</p>' : '') : '<div class="vacio">Todas las OQ seguidas tienen resultado.</div>') + '</div></div>';
+    return h + '<p class="cnt" style="margin-top:12px">Se aplican los filtros de taller y paso de arriba. Los datos completos están en la carpeta oq_seguimiento.</p>';
+  }
+  function leyenda(c) { return '<div class="ley">' + Object.keys(c).map(function (k) { return '<span><i class="pto" style="background:' + c[k] + '"></i>' + k + '</span>'; }).join('') + '</div>'; }
+  function tablaGrupo(gs, nombre) {
+    return '<div class="tabla-scroll"><table class="tabla"><tr><th>' + nombre + '</th><th>OQ</th><th>% seguidas</th><th>% con resultado</th><th>% éxito</th><th>Desfase medio</th><th>Vencidas</th><th style="min-width:160px">Resultados</th></tr>' +
+      gs.map(function (a) {
+        var pS = pct(a.seg, a.pas), pR = pct(a.conRes, a.pas);
+        return '<tr><td><b>' + esc(a.k) + '</b></td><td>' + a.n + '</td>' +
+          '<td><span class="sem ' + (pS === null ? '' : pS >= 90 ? 'ok' : pS >= 70 ? 'pa' : 'ko') + '">' + pc(pS) + '</span></td>' +
+          '<td><span class="sem ' + (pR === null ? '' : pR >= 70 ? 'ok' : pR >= 40 ? 'pa' : 'ko') + '">' + pc(pR) + '</span></td>' +
+          '<td>' + (a.conRes ? pc(pct(a.exito, a.conRes)) + ' <small>(' + a.conRes + ')</small>' : '–') + '</td>' +
+          '<td>' + (a.retMed === null ? '–' : (a.retMed > 0 ? '+' : '') + a.retMed + ' d') + '</td>' +
+          '<td>' + (a.ven ? '<b style="color:var(--ko)">' + a.ven + '</b>' : '0') + '</td><td>' + apila(a.res, a.n) + '</td></tr>';
+      }).join('') + '</table></div>';
   }
 
   // ---------- ficha lateral
-  $('lista').onclick = function (e) { var c = e.target.closest('.card'); if (c) abre(c.dataset.id); };
+  $('lista').onclick = function (e) { var c = e.target.closest('.card, tr[data-id]'); if (c) abre(c.dataset.id); };
   function dato(t, v) { return v ? '<div class="dato"><i>' + t + '</i><div>' + esc(v) + '</div></div>' : ''; }
   function abre(id) {
     var f = S.filas.filter(function (x) { return x.AGENDA_ID === id; })[0]; if (!f) return;
     S.sel = f; S.res = f.RESULTADO || 'Pendiente';
     var c = colorTaller(f.TALLER);
-    $('fichaCab').innerHTML = '<div class="t"><span class="oq">' + esc(f.OQ_ID) + '</span><span class="tg" style="color:#fff;background:' + c + ';border-color:' + c + '">' + esc(f.TALLER) + '</span>' +
-      '<span class="st ' + cls(f.ESTADO) + '">' + (ICONO[f.ESTADO] || '') + ' ' + esc(f.ESTADO) + '</span><button class="x" id="bX" aria-label="Cerrar">×</button></div>' +
-      '<div class="m">' + esc(f.MOTIVO || f.NOMBRE) + '</div><div class="m">Prevista: <b style="color:#FCE500">' + (dmy(f.FECHA_PREVISTA) || 'sin fecha') + '</b>' + (f.SOLICITANTE ? ' · Solicitante: ' + esc(f.SOLICITANTE) : '') + '</div>';
-    $('detalle').innerHTML = '<h3>Qué hay que hacer</h3>' + dato('TAREAS DEL TALLER', f.TAREAS_TALLER) + dato('TAREAS FP / DM', f.TAREAS_FP_DM) +
-      dato('PREPARACIÓN', util(f.PREPARACION) && f.PREPARACION) + dato('CONFECCIÓN', util(f.CONFECCION) && f.CONFECCION) + dato('TERMINACIÓN', util(f.TERMINACION) && f.TERMINACION) +
-      dato('PASO ANTERIOR', f.PASO_ANTERIOR) + dato('DURACIÓN', f.DURACION) + dato('CÓDIGOS', f.CODIGOS) + dato('REFERENCIA', f.REFERENCIA) + dato('DIMENSIONES', f.DIMENSIONES) +
-      dato('FECHA EN EL EXCEL', f.FECHA_TEXTO_ORIGINAL) + (f.ACTUALIZADO_EN ? dato('ÚLTIMO CAMBIO', f.ACTUALIZADO_EN + ' · ' + f.ACTUALIZADO_POR) : '');
+    var venc = f.ESTADO === 'Vencida';
+    $('fichaCab').innerHTML = '<button class="x" id="bX" aria-label="Cerrar">×</button><div class="eti">ORDEN DE CALIDAD</div>' +
+      '<div class="t"><span class="oq">' + esc(f.OQ_ID) + '</span><span class="tg" style="color:#fff;background:' + c + ';border-color:' + c + '">' + esc(f.TALLER || '—') + '</span>' +
+      '<span class="st ' + cls(f.ESTADO) + '">' + (ICONO[f.ESTADO] || '') + ' ' + esc(f.ESTADO) + '</span></div>' +
+      '<div class="mot">' + esc(f.MOTIVO || f.NOMBRE) + '</div><div class="fdatos">' +
+      '<div class="fdato ' + (venc ? 'r' : 'y') + '"><i>FECHA PREVISTA</i><b>' + (dmy(f.FECHA_PREVISTA) || 'sin fecha') + '</b></div>' +
+      (f.SOLICITANTE ? '<div class="fdato"><i>SOLICITANTE</i><b>' + esc(f.SOLICITANTE) + '</b></div>' : '') +
+      (f.DURACION ? '<div class="fdato"><i>DURACIÓN</i><b>' + esc(f.DURACION) + '</b></div>' : '') +
+      (f.REFERENCIA ? '<div class="fdato"><i>REFERENCIA</i><b>' + esc(f.REFERENCIA) + '</b></div>' : '') + '</div>';
+    var pasos = [['PREPARACION', 'Preparación', 'prep'], ['CONFECCION', 'Confección', 'conf'], ['TERMINACION', 'Terminación', 'term']]
+      .filter(function (p) { return util(f[p[0]]); });
+    var tarea = function (k, t, v) { return v ? '<div class="tarea ' + k + '"><i>' + t + '</i>' + esc(v) + '</div>' : ''; };
+    var d = '<div class="bloque-cab"><span class="num">2</span><h3>Qué hay que hacer</h3></div><div class="bloque-in">' +
+      tarea('taller', 'TAREAS DEL TALLER', f.TAREAS_TALLER) + tarea('fp', 'TAREAS FP / DM', f.TAREAS_FP_DM);
+    if (pasos.length) d += '<div class="sub-t">Puesta en fabricación</div><div class="linea-pasos">' + pasos.map(function (p, i) {
+      return '<div class="lp ' + p[2] + '"><div class="eje"><span class="pt">' + (i + 1) + '</span><span class="ln"></span></div><div class="tx"><i>' + p[1].toUpperCase() + '</i><b>' + esc(f[p[0]]) + '</b></div></div>';
+    }).join('') + '</div>';
+    if (f.PASO_ANTERIOR) d += '<div class="ant"><i>PASO ANTERIOR</i>' + esc(f.PASO_ANTERIOR) + '</div>';
+    var extra = dato('CÓDIGOS', f.CODIGOS) + dato('DIMENSIONES', f.DIMENSIONES) + dato('FECHA EN EL EXCEL', f.FECHA_TEXTO_ORIGINAL) +
+      (f.ACTUALIZADO_EN ? dato('ÚLTIMO CAMBIO', f.ACTUALIZADO_EN + ' · ' + f.ACTUALIZADO_POR) : '');
+    if (extra) d += '<div class="sub-t">Más datos</div><div class="rejilla-d">' + extra + '</div>';
+    $('detalle').innerHTML = d + '</div>';
     $('eSeguido').checked = f.SEGUIDO === 'Sí';
     $('eFecha').value = f.FECHA_SEGUIMIENTO || '';
     $('eComentarios').value = f.COMENTARIOS || '';

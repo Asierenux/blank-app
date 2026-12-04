@@ -32,8 +32,9 @@
   <div class="ficha-cab" id="fichaCab"></div>
   <div class="ficha-cuerpo">
     <section class="form">
-      <h3>Seguimiento</h3>
-      <label class="switch"><input type="checkbox" id="eSeguido"><span></span> ¿Seguido?</label>
+      <div class="bloque-cab"><span class="num">1</span><h3>Registrar el seguimiento</h3></div>
+      <div class="bloque-in">
+      <label class="switch"><input type="checkbox" id="eSeguido"><span></span><div>¿Seguido?<small>Márcalo cuando el taller haya hecho la orden</small></div></label>
       <div class="campo">
         <label>Fecha de seguimiento</label>
         <div class="fila">
@@ -59,6 +60,7 @@
         <button type="button" class="pri" id="bGuardar">Guardar</button>
       </div>
       <div class="aviso" id="aviso"></div>
+      </div>
     </section>
     <section class="detalle" id="detalle"></section>
   </div>
