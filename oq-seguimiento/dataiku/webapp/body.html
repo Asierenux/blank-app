@@ -1,0 +1,65 @@
+<div class="hero">
+  <div class="in">
+    <div class="nav">
+      <img class="logo" id="logo" alt="Michelin" onerror="this.style.display='none';document.getElementById('logoTxt').style.display='block'">
+      <span class="logo-txt" id="logoTxt">MICHELIN</span>
+      <div class="tabs" id="tabs">
+        <button data-v="semana" class="on">Semana</button>
+        <button data-v="pendientes">Pendientes</button>
+        <button data-v="buscar">Buscar</button>
+        <button data-v="analisis">Análisis</button>
+      </div>
+      <span class="user" id="usuario">…</span>
+    </div>
+    <h1>Agenda de OQ</h1>
+    <div class="sub">Órdenes de calidad por día y taller. Pulsa una orden para registrar el seguimiento y el resultado.</div>
+    <div class="filtros">
+      <div class="chips" id="fTaller"></div>
+      <div class="chips" id="fPaso"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</div>
+
+<div class="panel" id="panel">
+  <div class="barra" id="barra"></div>
+  <div id="lista"><div class="vacio">Cargando…</div></div>
+</div>
+<div class="foot">Datos desde la base de OQ (Excel) · el seguimiento se guarda en Dataiku</div>
+
+<div class="velo" id="velo"></div>
+<aside class="ficha" id="ficha" aria-hidden="true">
+  <div class="ficha-cab" id="fichaCab"></div>
+  <div class="ficha-cuerpo">
+    <section class="form">
+      <h3>Seguimiento</h3>
+      <label class="switch"><input type="checkbox" id="eSeguido"><span></span> ¿Seguido?</label>
+      <div class="campo">
+        <label>Fecha de seguimiento</label>
+        <div class="fila">
+          <input type="date" id="eFecha">
+          <button type="button" class="mini" id="bHoy">Hoy</button>
+          <button type="button" class="mini" id="bAyer">Ayer</button>
+        </div>
+      </div>
+      <div class="campo">
+        <label>Resultado</label>
+        <div class="resultados" id="eResultado"></div>
+      </div>
+      <div class="campo">
+        <label>Comentarios</label>
+        <textarea id="eComentarios" rows="4" placeholder="Qué se ha visto, incidencias, medidas…"></textarea>
+      </div>
+      <div class="campo">
+        <label>Seguido por</label>
+        <input type="text" id="ePor">
+      </div>
+      <div class="acciones">
+        <button type="button" class="sec" id="bCerrar">Cancelar</button>
+        <button type="button" class="pri" id="bGuardar">Guardar</button>
+      </div>
+      <div class="aviso" id="aviso"></div>
+    </section>
+    <section class="detalle" id="detalle"></section>
+  </div>
+</aside>
