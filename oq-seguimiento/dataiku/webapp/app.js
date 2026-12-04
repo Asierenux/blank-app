@@ -366,7 +366,7 @@
         '<div class="campo"><label>Decisión</label><div class="decs" id="cDec">' + S.decisiones.map(function (r) {
           return '<button type="button" class="' + (S.cf.dec === r ? 'on' : '') + '" data-d="' + esc(r) + '">' + esc(r) + '</button>';
         }).join('') + '</div></div>' +
-        '<div class="campo"><label>Conclusión</label><textarea id="cCon" rows="3" placeholder="Qué se ha concluido de la OQ, datos, próximos pasos…">' + esc(S.cf.con || '') + '</textarea></div>' +
+        '<div class="campo"><label>Conclusión</label><textarea id="cCon" rows="2" placeholder="Qué se ha concluido de la OQ, datos, próximos pasos…">' + esc(S.cf.con || '') + '</textarea></div>' +
         '<div class="fila2"><div class="campo"><label>Fecha de cierre</label><input type="date" id="cFecha" value="' + esc(S.cf.fecha || S.hoy) + '"></div>' +
         '<div class="campo"><label>Cerrado por</label><input type="text" id="cPor" value="' + esc(S.cf.por || S.usuario.nombre || '') + '"></div></div>' +
         '<div class="acciones">' + (c ? '<button type="button" class="sec rojo" id="cReabrir">Reabrir OQ</button><button type="button" class="sec" id="cCancel">Cancelar</button>' : '') +

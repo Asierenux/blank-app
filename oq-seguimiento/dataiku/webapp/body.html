@@ -35,12 +35,18 @@
       <div class="bloque-cab"><span class="num">1</span><h3>Registrar el seguimiento</h3></div>
       <div class="bloque-in">
       <label class="switch"><input type="checkbox" id="eSeguido"><span></span><div>¿Seguido?<small>Márcalo cuando el taller haya hecho la orden</small></div></label>
-      <div class="campo">
-        <label>Fecha de seguimiento</label>
-        <div class="fila">
-          <input type="date" id="eFecha">
-          <button type="button" class="mini" id="bHoy">Hoy</button>
-          <button type="button" class="mini" id="bAyer">Ayer</button>
+      <div class="fila2">
+        <div class="campo">
+          <label>Fecha de seguimiento</label>
+          <div class="fila">
+            <input type="date" id="eFecha">
+            <button type="button" class="mini" id="bHoy">Hoy</button>
+            <button type="button" class="mini" id="bAyer">Ayer</button>
+          </div>
+        </div>
+        <div class="campo">
+          <label>Seguido por</label>
+          <input type="text" id="ePor">
         </div>
       </div>
       <div class="campo">
@@ -49,11 +55,7 @@
       </div>
       <div class="campo">
         <label>Comentarios</label>
-        <textarea id="eComentarios" rows="4" placeholder="Qué se ha visto, incidencias, medidas…"></textarea>
-      </div>
-      <div class="campo">
-        <label>Seguido por</label>
-        <input type="text" id="ePor">
+        <textarea id="eComentarios" rows="3" placeholder="Qué se ha visto, incidencias, medidas…"></textarea>
       </div>
       <div class="acciones">
         <button type="button" class="sec" id="bCerrar">Cancelar</button>
