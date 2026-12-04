@@ -289,7 +289,8 @@ threading.Thread(target=_refrescar, daemon=True).start()
 @app.route("/recurso/<path:nombre>")
 def recurso(nombre):
     tipos = {".png": "image/png", ".svg": "image/svg+xml", ".ttf": "font/ttf", ".otf": "font/otf",
-             ".woff2": "font/woff2", ".jpg": "image/jpeg"}
+             ".woff2": "font/woff2", ".woff": "font/woff", ".jpg": "image/jpeg",
+             ".jpeg": "image/jpeg", ".webp": "image/webp"}
     ext = nombre[nombre.rfind("."):].lower() if "." in nombre else ""
     if "/" in nombre or ".." in nombre or ext not in tipos:
         return Response("no", status=404)

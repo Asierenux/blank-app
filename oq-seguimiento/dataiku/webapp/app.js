@@ -36,7 +36,7 @@
     im.onload = function () { document.querySelector('.hero').style.setProperty('--patron', 'url("' + u + '")'); };
     im.onerror = function () { fondo(nombres.slice(1)); };
     im.src = u;
-  })(['fondo_cabecera.png', 'fondo_cabecera.jpg', 'fondo_cabecera.svg']);
+  })(['patron.webp', 'fondo_cabecera.png', 'fondo_cabecera.jpg', 'fondo_cabecera.svg']);
 
   // ---------- filtros
   function pintaFiltros() {
