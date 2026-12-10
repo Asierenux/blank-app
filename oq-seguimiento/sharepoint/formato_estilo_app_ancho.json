@@ -255,6 +255,80 @@
           "txtContent": "[$field_19]"
          }
         ]
+       },
+       {
+        "elmType": "span",
+        "style": {
+         "display": "=if([$COCCION]=='' || [$COCCION]=='-' || toLowerCase([$COCCION])=='ras','none','inline-block')",
+         "margin-right": "8px",
+         "margin-top": "4px",
+         "border": "1px solid #6A35B8",
+         "border-radius": "6px",
+         "overflow": "hidden",
+         "background-color": "#F3ECFC",
+         "vertical-align": "middle",
+         "line-height": "20px"
+        },
+        "children": [
+         {
+          "elmType": "span",
+          "style": {
+           "display": "inline-block",
+           "background-color": "#6A35B8",
+           "color": "#FFFFFF",
+           "font-size": "10px",
+           "font-weight": "700",
+           "padding": "0 7px",
+           "letter-spacing": "0.4px",
+           "line-height": "20px",
+           "vertical-align": "top"
+          },
+          "txtContent": "COCCIÓN"
+         },
+         {
+          "elmType": "span",
+          "style": {
+           "display": "inline-block",
+           "color": "#6A35B8",
+           "font-size": "13px",
+           "font-weight": "700",
+           "padding": "0 9px",
+           "line-height": "20px",
+           "vertical-align": "top"
+          },
+          "txtContent": "[$COCCION]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "elmType": "div",
+      "style": {
+       "display": "=if([$IMPLICADOS]=='','none','block')",
+       "margin-top": "6px",
+       "font-size": "12.5px",
+       "color": "#344054"
+      },
+      "children": [
+       {
+        "elmType": "span",
+        "style": {
+         "font-size": "10px",
+         "font-weight": "700",
+         "letter-spacing": "0.6px",
+         "color": "#667085",
+         "margin-right": "6px"
+        },
+        "txtContent": "IMPLICADOS"
+       },
+       {
+        "elmType": "span",
+        "style": {
+         "font-weight": "600",
+         "color": "#061866"
+        },
+        "txtContent": "[$IMPLICADOS]"
        }
       ]
      },

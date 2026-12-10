@@ -112,7 +112,7 @@
       {
        "elmType": "div",
        "style": {
-        "display": "=if([$field_17]=='' && [$field_18]=='' && [$field_19]=='','none','flex')",
+        "display": "=if([$field_17]=='' && [$field_18]=='' && [$field_19]=='' && [$COCCION]=='','none','flex')",
         "background-color": "#FFFFFF",
         "padding": "3px",
         "border-radius": "5px"
@@ -220,6 +220,42 @@
            "style": {
             "background-color": "#EDF1FC",
             "color": "#061866",
+            "font-weight": "700",
+            "padding": "0 8px"
+           }
+          }
+         ]
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "display": "=if([$COCCION]=='' || [$COCCION]=='-' || toLowerCase([$COCCION])=='ras','none','inline-flex')",
+          "border": "1px solid #6A35B8",
+          "border-radius": "4px",
+          "overflow": "hidden",
+          "margin": "0 6px 0 0",
+          "font-size": "15px",
+          "line-height": "22px"
+         },
+         "children": [
+          {
+           "elmType": "span",
+           "txtContent": "COCCIÓN",
+           "style": {
+            "background-color": "#6A35B8",
+            "color": "#FFFFFF",
+            "font-weight": "700",
+            "padding": "0 8px",
+            "font-size": "13px",
+            "letter-spacing": "0.5px"
+           }
+          },
+          {
+           "elmType": "span",
+           "txtContent": "[$COCCION]",
+           "style": {
+            "background-color": "#F3ECFC",
+            "color": "#6A35B8",
             "font-weight": "700",
             "padding": "0 8px"
            }
@@ -694,6 +730,44 @@
           "flex": "1"
          },
          "txtContent": "[$field_19]"
+        }
+       ]
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "display": "=if([$COCCION]=='' || [$COCCION]=='-' || toLowerCase([$COCCION])=='ras','none','flex')",
+        "align-items": "center",
+        "border": "2px solid #6A35B8",
+        "border-radius": "8px",
+        "overflow": "hidden",
+        "margin": "0 0 8px 0"
+       },
+       "children": [
+        {
+         "elmType": "div",
+         "style": {
+          "background-color": "#6A35B8",
+          "color": "#FFFFFF",
+          "font-weight": "700",
+          "font-size": "15px",
+          "letter-spacing": "0.6px",
+          "padding": "8px 12px",
+          "min-width": "110px"
+         },
+         "txtContent": "COCCIÓN"
+        },
+        {
+         "elmType": "div",
+         "style": {
+          "background-color": "#F3ECFC",
+          "color": "#6A35B8",
+          "font-weight": "700",
+          "font-size": "22px",
+          "padding": "6px 14px",
+          "flex": "1"
+         },
+         "txtContent": "[$COCCION]"
         }
        ]
       },

@@ -20,6 +20,10 @@ interface FilaAgenda {
   DONDE: string; FECHA_REGISTRO: string; REFERENCIA: string; MOTIVO: string; SOLICITANTE: string;
   DESTINO: string; DURACION: string; PREPARACION: string; CONFECCION: string; TERMINACION: string;
   CODIGOS: string; CBLS: string; DIMENSIONES: string; TAREAS_TALLER: string; TAREAS_FP_DM: string;
+  COCCION: string;       // paso de cocción (como Preparación / Confección / Terminación)
+  IMPLICADOS: string;    // todo lo que participa en la OQ: "OCT1 · OCT3/FMU · Cocción · GQA · FP/DM"
+  TAREAS_TODAS: string;  // tareas de cada taller/área, una por línea: "OCT1: ...\nGQA: ..."
+  RECORRIDO: string;     // todas las ejecuciones de la OQ: "1 · OCT1 · 25/11/2026\n2 · OCT2 · 27/11/2026"
 }
 
 
@@ -342,11 +346,37 @@ function construirAgenda(valores: Celda[][], diasAtras: number, hoySerial: numbe
   const junta = (r: Celda[], pref: string, sep: string): string =>
     [1, 2, 3, 4, 5].map(i => txt(r, pref + i)).filter(x => x !== "").join(sep);
 
+  const util = (x: string): boolean => { const t = x.trim().toLowerCase(); return t !== "" && t !== "-" && t !== "ras" && t !== "n/a" && t !== "na"; };
+  const AREAS: [string, string][] = [["PLO/FLUX", "TALLER_PLO_FLUX"], ["OCT1", "TALLER_OCT1"], ["OCT2/EXT", "TALLER_OCT2_EXT"],
+    ["OCT3/FMU", "TALLER_OCT3_FMU"], ["OVE", "TALLER_OVE"], ["GQA", "TALLER_GQA"], ["FP/DM", "TALLER_FP_FM"]];
+  const dmy = (f: Fecha | null): string => f ? `${String(f.d).padStart(2, "0")}/${String(f.m).padStart(2, "0")}/${f.y}` : "sin fecha";
+
   const out: FilaAgenda[] = [];
   for (const r of filas) {
     const n = num(r, "OQ_NUMERO"); const v = num(r, "OQ_VERSION");
     if (!recientes[String(n)]) continue;
     const oqId = `OQ${n}-${v}`;
+    // --- datos comunes a toda la OQ: quién está implicado, todas las tareas y el recorrido completo
+    const ejec: string[] = []; const implic: string[] = [];
+    const anade = (x: string) => { if (x && implic.indexOf(x) < 0) implic.push(x); };
+    for (const e of [1, 2, 3]) {
+      const d = txt(r, "EJECUCION_DONDE_" + e).toUpperCase(); const fv = r[col("EJECUCION_FECHA_" + e)];
+      if (!d && String(fv ?? "").trim() === "") continue;
+      const pf = interpretaFecha(fv, num(r, "OQ_FECHA"));
+      ejec.push(`${ejec.length + 1} · ${d || "—"} · ${typeof fv === "number" || pf.tipo === "EXACTA" ? dmy(pf.f) : String(fv ?? "").trim() || dmy(pf.f)}`);
+      anade(d);
+    }
+    const tareasTodas: string[] = [];
+    for (const [nombre, c] of AREAS) {
+      const t = txt(r, c);
+      if (!util(t)) continue;
+      tareasTodas.push(`▸ ${nombre}: ${t.replace(/\r\n?/g, "\n")}`);
+      // "OCT2/EXT" no se repite si ya figura OCT2 o EXT como taller de ejecución (igual OCT3/FMU)
+      if (!nombre.split("/").some(x => implic.indexOf(x) >= 0)) anade(nombre);
+    }
+    const pasos: [string, string][] = [["Preparación", "OQ_PREPARACION"], ["Confección", "OQ_CONFECCION"],
+      ["Terminación", "OQ_TERMINACION"], ["Cocción", "OQ_COCCION"]];
+    for (const [nombre, c] of pasos) if (util(txt(r, c))) anade(nombre);
     for (const e of [1, 2, 3]) {
       const fv = r[col("EJECUCION_FECHA_" + e)];
       const donde = txt(r, "EJECUCION_DONDE_" + e).toUpperCase();
@@ -365,6 +395,8 @@ function construirAgenda(valores: Celda[][], diasAtras: number, hoySerial: numbe
         CONFECCION: txt(r, "OQ_CONFECCION"), TERMINACION: txt(r, "OQ_TERMINACION"),
         CODIGOS: junta(r, "CODIGO_", ", "), CBLS: junta(r, "CBL_", ", ").toUpperCase(),
         DIMENSIONES: junta(r, "DIMENSION_", " | "), TAREAS_TALLER: tareas, TAREAS_FP_DM: txt(r, "TALLER_FP_FM"),
+        COCCION: txt(r, "OQ_COCCION"), IMPLICADOS: implic.join(" · "), TAREAS_TODAS: tareasTodas.join("\n\n"),
+        RECORRIDO: ejec.join("\n"),
       });
     }
   }
