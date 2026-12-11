@@ -102,7 +102,8 @@ MAPA = {
     "ES_ULTIMA_VERSION": ["esultimaversion"], "PASO_ANTERIOR_SP": ["pasoanterior"],
     # seguimiento ya rellenado en SharePoint
     "SEGUIDO": ["seguido"], "RESULTADO": ["resultado"], "COMENTARIOS": ["comentarios"],
-    "SEGUIDO_POR": ["seguidopor"], "SEGUIDO_POR_P": ["seguidoporp", "seguidoporpersona"],
+    "SEGUIDO_POR": ["seguidoporantiguo", "seguidopor"],
+    "SEGUIDO_POR_P": ["seguidoporp", "seguidoporpersona", "seguidopor"],
     "FECHA_SEGUIMIENTO": ["fechadeseguimiento", "fechaseguimiento"],
 }
 
