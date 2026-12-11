@@ -375,7 +375,7 @@
          "margin-bottom": "2px",
          "color": "=if(indexOf([$field_10],'OCT1')>=0,'#3B6FD8',if(indexOf([$field_10],'OCT3')>=0,'#8E5CD9',if(indexOf([$field_10],'OCT2')>=0,'#12A594',if(indexOf([$field_10],'EXT')>=0,'#E8833A',if(indexOf([$field_10],'PLO')>=0,'#C2185B','#475467')))))"
         },
-        "txtContent": "='COMENTARIO DE ' + toUpperCase([$field_10]) + if([$SEGUIDO_POR]=='','',' · ' + [$SEGUIDO_POR])"
+        "txtContent": "='COMENTARIO DE ' + toUpperCase([$field_10]) + if(if([$SEGUIDO_POR_P.title]=='',[$SEGUIDO_POR],[$SEGUIDO_POR_P.title])=='','',' · ' + if([$SEGUIDO_POR_P.title]=='',[$SEGUIDO_POR],[$SEGUIDO_POR_P.title]))"
        },
        {
         "elmType": "div",

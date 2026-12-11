@@ -342,9 +342,9 @@
         {
          "elmType": "div",
          "style": {
-          "display": "=if([$SEGUIDO_POR]=='','none','block')"
+          "display": "=if(if([$SEGUIDO_POR_P.title]=='',[$SEGUIDO_POR],[$SEGUIDO_POR_P.title])=='','none','block')"
          },
-         "txtContent": "='Por: ' + [$SEGUIDO_POR]"
+         "txtContent": "='Por: ' + if([$SEGUIDO_POR_P.title]=='',[$SEGUIDO_POR],[$SEGUIDO_POR_P.title])"
         }
        ]
       },

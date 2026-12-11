@@ -102,7 +102,8 @@ MAPA = {
     "ES_ULTIMA_VERSION": ["esultimaversion"], "PASO_ANTERIOR_SP": ["pasoanterior"],
     # seguimiento ya rellenado en SharePoint
     "SEGUIDO": ["seguido"], "RESULTADO": ["resultado"], "COMENTARIOS": ["comentarios"],
-    "SEGUIDO_POR": ["seguidopor"], "FECHA_SEGUIMIENTO": ["fechadeseguimiento", "fechaseguimiento"],
+    "SEGUIDO_POR": ["seguidopor"], "SEGUIDO_POR_P": ["seguidoporp", "seguidoporpersona"],
+    "FECHA_SEGUIMIENTO": ["fechadeseguimiento", "fechaseguimiento"],
 }
 
 
@@ -122,9 +123,11 @@ def _valor(v):
         try:
             j = json.loads(s)
             if isinstance(j, dict):
-                return str(j.get("Value") or j.get("value") or j.get("LookupValue") or "")
+                return str(j.get("Value") or j.get("value") or j.get("LookupValue") or j.get("Title")
+                           or j.get("title") or j.get("DisplayName") or j.get("displayName") or j.get("Email") or "")
             if isinstance(j, list):
-                return ", ".join(str(x.get("Value", x) if isinstance(x, dict) else x) for x in j)
+                return ", ".join(str(x.get("Value") or x.get("LookupValue") or x.get("Title") or x.get("title") or x)
+                             if isinstance(x, dict) else str(x) for x in j)
         except Exception:
             pass
     if s.endswith(".0") and s[:-2].lstrip("-").isdigit():
@@ -160,6 +163,9 @@ def _leer_sharepoint():
     out = out[~ult.isin(["no", "false", "0"])]                     # solo la última versión de cada OQ
     out = out[out["AGENDA_ID"] != ""]
     out["SEGUIDO"] = out["SEGUIDO"].str.lower().map(lambda v: "Sí" if v in ("sí", "si", "true", "1", "yes") else "No")
+    # "Seguido por (persona)" (columna Persona) manda; si está vacía, el texto antiguo
+    out["SEGUIDO_POR"] = out["SEGUIDO_POR_P"].where(out["SEGUIDO_POR_P"] != "", out["SEGUIDO_POR"])
+    out = out.drop(columns=["SEGUIDO_POR_P"])
     out["NOMBRE"] = ""
     return out.reset_index(drop=True)
 
