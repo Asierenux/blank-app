@@ -377,14 +377,29 @@ function construirAgenda(valores: Celda[][], diasAtras: number, hoySerial: numbe
     const pasos: [string, string][] = [["Preparación", "OQ_PREPARACION"], ["Confección", "OQ_CONFECCION"],
       ["Terminación", "OQ_TERMINACION"], ["Cocción", "OQ_COCCION"]];
     for (const [nombre, c] of pasos) if (util(txt(r, c))) anade(nombre);
-    for (const e of [1, 2, 3]) {
-      const fv = r[col("EJECUCION_FECHA_" + e)];
-      const donde = txt(r, "EJECUCION_DONDE_" + e).toUpperCase();
+    // --- paso de PLO/FLUX: si tiene tareas y no es ya un taller de ejecución, se añade como paso 0
+    //     (prepara/bloquea material antes de la 1ª ejecución) con la fecha de la 1ª ejecución.
+    const tareasPlo = txt(r, "TALLER_PLO_FLUX");
+    const pasosOQ: number[] = [1, 2, 3].filter(e =>
+      txt(r, "EJECUCION_DONDE_" + e) !== "" || String(r[col("EJECUCION_FECHA_" + e)] ?? "").trim() !== "");
+    const conPlo = util(tareasPlo) && pasosOQ.length > 0 &&
+      !pasosOQ.some(e => txt(r, "EJECUCION_DONDE_" + e).toUpperCase().indexOf("PLO") >= 0);
+    if (conPlo) {
+      const fv1 = r[col("EJECUCION_FECHA_" + pasosOQ[0])];
+      const p1 = interpretaFecha(fv1, num(r, "OQ_FECHA"));
+      ejec.unshift(`0 · PLO/FLUX · ${typeof fv1 === "number" || p1.tipo === "EXACTA" ? dmy(p1.f) : String(fv1 ?? "").trim() || dmy(p1.f)} (antes del paso 1)`);
+    }
+    for (const e of conPlo ? [0, 1, 2, 3] : [1, 2, 3]) {
+      const ep = e === 0 ? pasosOQ[0] : e;
+      const fv = r[col("EJECUCION_FECHA_" + ep)];
+      const donde = e === 0 ? "PLO/FLUX" : txt(r, "EJECUCION_DONDE_" + e).toUpperCase();
       if (!donde && String(fv ?? "").trim() === "") continue;
       const p = interpretaFecha(fv, num(r, "OQ_FECHA"));
-      const tareas = donde.indexOf("OCT1") >= 0 ? txt(r, "TALLER_OCT1")
+      const tareas = e === 0 ? tareasPlo
+        : donde.indexOf("OCT1") >= 0 ? txt(r, "TALLER_OCT1")
         : donde.indexOf("OCT3") >= 0 ? txt(r, "TALLER_OCT3_FMU")
-        : donde.indexOf("OCT2") >= 0 || donde.indexOf("EXT") >= 0 ? txt(r, "TALLER_OCT2_EXT") : "";
+        : donde.indexOf("OCT2") >= 0 || donde.indexOf("EXT") >= 0 ? txt(r, "TALLER_OCT2_EXT")
+        : donde.indexOf("PLO") >= 0 ? tareasPlo : "";
       out.push({
         AGENDA_ID: `${oqId}#${e}`, OQ_ID: oqId, OQ_NUMERO: n, OQ_VERSION: v, ES_ULTIMA_VERSION: v === maxVer[String(n)],
         N_EJECUCION: e, FECHA_PREVISTA: iso(p.f), TIPO_FECHA: p.tipo,

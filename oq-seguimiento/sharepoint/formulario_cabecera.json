@@ -38,7 +38,7 @@
           "txtContent": "[$field_10]",
           "style": {
             "color": "#FFFFFF",
-            "background-color": "=if(indexOf([$field_10],'OCT1')>=0,'#3B6FD8',if(indexOf([$field_10],'OCT3')>=0,'#8E5CD9',if(indexOf([$field_10],'OCT2')>=0,'#12A594',if(indexOf([$field_10],'EXT')>=0,'#E8833A','#98A2B3'))))",
+            "background-color": "=if(indexOf([$field_10],'OCT1')>=0,'#3B6FD8',if(indexOf([$field_10],'OCT3')>=0,'#8E5CD9',if(indexOf([$field_10],'OCT2')>=0,'#12A594',if(indexOf([$field_10],'EXT')>=0,'#E8833A',if(indexOf([$field_10],'PLO')>=0,'#C2185B','#98A2B3')))))",
             "font-size": "15px",
             "font-weight": "700",
             "padding": "4px 14px",

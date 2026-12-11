@@ -89,6 +89,22 @@ Cambios respecto al cuerpo anterior:
 
 > Los nombres del JSON son los **nombres visibles** de las columnas: *Todas las tareas*, *Cocción*, *Implicados* y *Recorrido de la OQ* (paso 1). Si no les cambiaste el nombre, sustitúyelos por `TAREAS_TODAS`, `COCCION`, `IMPLICADOS` y `RECORRIDO`.
 
+## 8. Paso propio para PLO/FLUX (incluido en el mismo script)
+
+Si una OQ tiene tareas para PLO/FLUX en el Excel, el script crea un **paso 0 de PLO/FLUX** con su propia tarjeta y su propio seguimiento.
+- **Fecha:** la de la primera ejecución. PLO prepara o bloquea el material antes del paso 1.
+- **Tareas del taller:** el texto de PLO/FLUX.
+- **Recorrido:** empieza por `0 · PLO/FLUX · 09/12/2026 (antes del paso 1)`.
+- **Paso anterior del paso 1:** muestra el estado de PLO, por ejemplo "PLO/FLUX · Éxito · comentarios".
+- **Color:** las tarjetas y la cabecera de PLO salen en **rosa oscuro**.
+- **Cuándo no se crea:** si la OQ no tiene tareas para PLO, o si PLO ya figura como taller de ejecución.
+
+**En el flujo no hay que cambiar nada:** el paso de PLO lleva la clave `OQxxxxx-v#0` y entra por CrearOQ como las demás. Con tu Excel salen 295 pasos de PLO (con `diasAtras` = 400) y ninguna clave repetida.
+
+Para aplicarlo: pega el script nuevo (paso 2), y vuelve a pegar las tarjetas y la cabecera (pasos 5 y 6), que ahora incluyen el color de PLO.
+
+> Si queréis que PLO vea solo sus OQ: crea una vista copiando "Agenda semanal" y añade el filtro **Taller contiene PLO**.
+
 ### Notas
 - Para el script, "implicado" significa que el taller tiene tareas en el Excel, distintas de vacío, "-", "RAS" o "N/A", o que es uno de los talleres donde se ejecuta un paso.
 - Si en el Excel la OQ tiene "OCT2/EXT" pero ya aparece OCT2 como taller de ejecución, no se repite.
