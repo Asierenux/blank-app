@@ -11,7 +11,7 @@
  "children": [
   {
    "elmType": "div",
-   "txtContent": "Al seguir la OQ: marca ¿Seguido?, elige Resultado, escribe el comentario y pon la Fecha de seguimiento real (aunque sea de ayer).",
+   "txtContent": "Al seguir la OQ: marca ¿Seguido?, elige Resultado, escribe el comentario, pon la Fecha de seguimiento real (aunque sea de ayer) y escribe tu nombre en Seguido por.",
    "style": {
     "color": "#344054",
     "font-size": "17px"
