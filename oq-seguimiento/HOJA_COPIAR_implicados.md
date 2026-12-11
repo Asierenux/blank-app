@@ -69,11 +69,11 @@ Añade a cada tarjeta:
 
 Abre un elemento → **Editar formulario → Configurar diseño → Encabezado**. Pega `sharepoint/formulario_cabecera.json` (o `formulario_cabecera_ficha.json` si usas esa).
 
-La cabecera muestra ahora:
-- el chip de **Cocción**;
-- **IMPLICADOS EN LA OQ**, en amarillo;
-- **RECORRIDO DE LA OQ**: todos los pasos, numerados y con su fecha;
-- **TAREAS DE TODOS LOS TALLERES**: el texto de cada taller implicado.
+La cabecera muestra ahora, en **una sola línea compacta** al pie:
+- el chip de **Cocción** junto a los demás pasos;
+- **IMPLICADOS**: OCT1 · OCT2 · PLO/FLUX · …;
+- **RECORRIDO**: `1 · OCT1 · 09/12/2026 ▸ 2 · OCT2 · 14/12/2026`;
+- un botón amarillo **"Ver tareas de todos los talleres ▾"**: al pulsarlo se abre una ventanita con el texto completo y barra de desplazamiento. Así no ocupa espacio si no lo necesitas.
 
 ---
 
