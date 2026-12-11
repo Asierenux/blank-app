@@ -6,14 +6,14 @@
     "¿Seguido?",
     "Resultado",
     "Fecha de seguimiento",
-    "Seguido por (persona)",
+    "SEGUIDO_POR_P",
     "Comentarios"
    ]
   },
   {
    "displayname": "2 · Qué hay que hacer",
    "fields": [
-    "Todas las tareas",
+    "TAREAS_TODAS",
     "Duración",
     "Códigos",
     "Referencia",
@@ -27,7 +27,7 @@
     "Preparación",
     "Confección",
     "Terminación",
-    "Cocción",
+    "COCCION",
     "Paso anterior"
    ]
   },
@@ -40,8 +40,8 @@
     "Motivo",
     "Solicitante",
     "PASOS",
-    "Implicados",
-    "Recorrido de la OQ"
+    "IMPLICADOS",
+    "RECORRIDO"
    ]
   }
  ]
