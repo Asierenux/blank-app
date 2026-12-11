@@ -2,19 +2,47 @@
  "sections": [
   {
    "displayname": "1 · Seguimiento (rellenar aquí)",
-   "fields": ["¿Seguido?", "Resultado", "Fecha de seguimiento", "Seguido por", "Comentarios"]
+   "fields": [
+    "¿Seguido?",
+    "Resultado",
+    "Fecha de seguimiento",
+    "Seguido por",
+    "Comentarios"
+   ]
   },
   {
    "displayname": "2 · Qué hay que hacer",
-   "fields": ["Tareas del taller", "Tareas FP / DM", "Duración", "Códigos", "Referencia"]
+   "fields": [
+    "Todas las tareas",
+    "Duración",
+    "Códigos",
+    "Referencia",
+    "Tareas del taller",
+    "Tareas FP / DM"
+   ]
   },
   {
    "displayname": "3 · Puesta en fabricación",
-   "fields": ["Preparación", "Confección", "Terminación", "Paso anterior"]
+   "fields": [
+    "Preparación",
+    "Confección",
+    "Terminación",
+    "Cocción",
+    "Paso anterior"
+   ]
   },
   {
    "displayname": "4 · Datos de origen (vienen del Excel, no tocar)",
-   "fields": ["OQ", "Fecha prevista", "Taller", "Motivo", "Solicitante", "PASOS"]
+   "fields": [
+    "OQ",
+    "Fecha prevista",
+    "Taller",
+    "Motivo",
+    "Solicitante",
+    "PASOS",
+    "Implicados",
+    "Recorrido de la OQ"
+   ]
   }
  ]
 }

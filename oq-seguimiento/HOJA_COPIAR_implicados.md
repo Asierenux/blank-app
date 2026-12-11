@@ -73,9 +73,21 @@ La cabecera muestra ahora, en **una sola línea compacta** al pie:
 - el chip de **Cocción** junto a los demás pasos;
 - **IMPLICADOS**: OCT1 · OCT2 · PLO/FLUX · …;
 - **RECORRIDO**: `1 · OCT1 · 09/12/2026 ▸ 2 · OCT2 · 14/12/2026`;
-- un botón amarillo **"Ver tareas de todos los talleres ▾"**: al pulsarlo se abre una ventanita con el texto completo y barra de desplazamiento. Así no ocupa espacio si no lo necesitas.
 
 ---
+
+## 7. Cuerpo del formulario: todas las tareas, con letra normal
+
+Las tareas de todos los talleres no van en la cabecera, porque ocupan demasiado. Van en el cuerpo, en la sección **2 · Qué hay que hacer**.
+
+Abre un elemento → **Editar formulario → Configurar diseño → Cuerpo** → pega `sharepoint/formulario_cuerpo.json` → Guardar.
+
+Cambios respecto al cuerpo anterior:
+- **2 · Qué hay que hacer**: empieza por **Todas las tareas**. "Tareas del taller" y "Tareas FP / DM" pasan al final.
+- **3 · Puesta en fabricación**: se añade **Cocción**.
+- **4 · Datos de origen**: se añaden **Implicados** y **Recorrido de la OQ**.
+
+> Los nombres del JSON son los **nombres visibles** de las columnas: *Todas las tareas*, *Cocción*, *Implicados* y *Recorrido de la OQ* (paso 1). Si no les cambiaste el nombre, sustitúyelos por `TAREAS_TODAS`, `COCCION`, `IMPLICADOS` y `RECORRIDO`.
 
 ### Notas
 - Para el script, "implicado" significa que el taller tiene tareas en el Excel, distintas de vacío, "-", "RAS" o "N/A", o que es uno de los talleres donde se ejecuta un paso.
