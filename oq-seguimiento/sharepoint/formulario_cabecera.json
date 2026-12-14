@@ -347,6 +347,42 @@
           ]
         }
       ]
+    },
+    {
+      "elmType": "div",
+      "style": {
+        "display": "=if([$RESULTADO_FINAL]=='' && [$CONCLUSION_FP]=='','none','block')",
+        "width": "100%",
+        "box-sizing": "border-box",
+        "margin-top": "10px",
+        "padding": "8px 14px",
+        "border-radius": "6px",
+        "background-color": "=if([$RESULTADO_FINAL]=='Éxito','#E8F7F2',if([$RESULTADO_FINAL]=='Parcial','#FEF0C7',if([$RESULTADO_FINAL]=='No éxito','#FEE4E2','#F2F4F7')))",
+        "border-left": "='6px solid ' + if([$RESULTADO_FINAL]=='Éxito','#0E7C66',if([$RESULTADO_FINAL]=='Parcial','#B54708',if([$RESULTADO_FINAL]=='No éxito','#B42318','#475467')))"
+      },
+      "children": [
+        {
+          "elmType": "div",
+          "style": {
+            "font-size": "12px",
+            "font-weight": "700",
+            "letter-spacing": "0.6px",
+            "color": "=if([$RESULTADO_FINAL]=='Éxito','#0E7C66',if([$RESULTADO_FINAL]=='Parcial','#B54708',if([$RESULTADO_FINAL]=='No éxito','#B42318','#475467')))",
+            "margin-bottom": "3px"
+          },
+          "txtContent": "='✔ RESULTADO FINAL DE LA OQ (FP): ' + toUpperCase(if([$RESULTADO_FINAL]=='','sin indicar',[$RESULTADO_FINAL]))"
+        },
+        {
+          "elmType": "div",
+          "style": {
+            "font-size": "15px",
+            "color": "#101828",
+            "white-space": "pre-wrap",
+            "line-height": "1.4"
+          },
+          "txtContent": "[$CONCLUSION_FP]"
+        }
+      ]
     }
   ]
 }

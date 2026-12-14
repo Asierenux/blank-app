@@ -339,6 +339,39 @@
      {
       "elmType": "div",
       "style": {
+       "display": "=if([$RESULTADO_FINAL]=='' && [$CONCLUSION_FP]=='','none','block')",
+       "margin-top": "6px",
+       "padding": "6px 10px",
+       "border-radius": "6px",
+       "background-color": "=if([$RESULTADO_FINAL]=='Éxito','#E8F7F2',if([$RESULTADO_FINAL]=='Parcial','#FEF0C7',if([$RESULTADO_FINAL]=='No éxito','#FEE4E2','#F2F4F7')))",
+       "border-left": "='4px solid ' + if([$RESULTADO_FINAL]=='Éxito','#0E7C66',if([$RESULTADO_FINAL]=='Parcial','#B54708',if([$RESULTADO_FINAL]=='No éxito','#B42318','#475467')))",
+       "font-size": "13px",
+       "color": "#101828"
+      },
+      "children": [
+       {
+        "elmType": "span",
+        "style": {
+         "font-size": "11px",
+         "font-weight": "700",
+         "letter-spacing": "0.6px",
+         "color": "=if([$RESULTADO_FINAL]=='Éxito','#0E7C66',if([$RESULTADO_FINAL]=='Parcial','#B54708',if([$RESULTADO_FINAL]=='No éxito','#B42318','#475467')))",
+         "margin-right": "8px"
+        },
+        "txtContent": "='✔ RESULTADO FINAL: ' + toUpperCase(if([$RESULTADO_FINAL]=='','sin indicar',[$RESULTADO_FINAL]))"
+       },
+       {
+        "elmType": "span",
+        "style": {
+         "white-space": "pre-wrap"
+        },
+        "txtContent": "[$CONCLUSION_FP]"
+       }
+      ]
+     },
+     {
+      "elmType": "div",
+      "style": {
        "display": "=if([$field_7]=='APROXIMADA','block','none')",
        "font-size": "12px",
        "color": "#B54708",

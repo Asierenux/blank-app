@@ -24,6 +24,8 @@ interface FilaAgenda {
   IMPLICADOS: string;    // todo lo que participa en la OQ: "OCT1 · OCT3/FMU · Cocción · GQA · FP/DM"
   TAREAS_TODAS: string;  // tareas de cada taller/área, una por línea: "OCT1: ...\nGQA: ..."
   RECORRIDO: string;     // todas las ejecuciones de la OQ: "1 · OCT1 · 25/11/2026\n2 · OCT2 · 27/11/2026"
+  RESULTADO_FINAL: string; // columna OQ_RESULTADO_FINAL del Excel (la rellena el FP al cerrar la OQ)
+  CONCLUSION_FP: string;   // columna OQ_CONCLUSION del Excel (comentario final del FP)
 }
 
 
@@ -342,6 +344,8 @@ function construirAgenda(valores: Celda[][], diasAtras: number, hoySerial: numbe
     const n = String(num(r, "OQ_NUMERO"));
     maxVer[n] = Math.max(maxVer[n] ?? 0, num(r, "OQ_VERSION"));
     if (num(r, "OQ_FECHA") >= hoySerial - diasAtras) recientes[n] = true;
+    // las OQ con resultado final se leen aunque sean antiguas (hasta 180 días), para que el cierre llegue a SharePoint
+    if ((txt(r, "OQ_RESULTADO_FINAL") || txt(r, "OQ_CONCLUSION")) && num(r, "OQ_FECHA") >= hoySerial - Math.max(diasAtras, 180)) recientes[n] = true;
   }
   const junta = (r: Celda[], pref: string, sep: string): string =>
     [1, 2, 3, 4, 5].map(i => txt(r, pref + i)).filter(x => x !== "").join(sep);
@@ -350,6 +354,16 @@ function construirAgenda(valores: Celda[][], diasAtras: number, hoySerial: numbe
   const AREAS: [string, string][] = [["PLO/FLUX", "TALLER_PLO_FLUX"], ["OCT1", "TALLER_OCT1"], ["OCT2/EXT", "TALLER_OCT2_EXT"],
     ["OCT3/FMU", "TALLER_OCT3_FMU"], ["OVE", "TALLER_OVE"], ["GQA", "TALLER_GQA"], ["FP/DM", "TALLER_FP_FM"]];
   const dmy = (f: Fecha | null): string => f ? `${String(f.d).padStart(2, "0")}/${String(f.m).padStart(2, "0")}/${f.y}` : "sin fecha";
+
+  // cierre de la OQ (lo escribe el FP en el Excel): vale para todas las versiones y pasos de la OQ;
+  // si varias versiones lo tienen, manda la versión más alta. Si las columnas no existen, queda vacío.
+  const cierre: { [k: string]: { v: number; res: string; con: string } } = {};
+  for (const r of filas) {
+    const res = txt(r, "OQ_RESULTADO_FINAL"), con = txt(r, "OQ_CONCLUSION");
+    if (!res && !con) continue;
+    const n = String(num(r, "OQ_NUMERO")), v = num(r, "OQ_VERSION");
+    if (!cierre[n] || v >= cierre[n].v) cierre[n] = { v, res, con: con.replace(/\r\n?/g, "\n") };
+  }
 
   const out: FilaAgenda[] = [];
   for (const r of filas) {
@@ -429,6 +443,7 @@ function construirAgenda(valores: Celda[][], diasAtras: number, hoySerial: numbe
         DIMENSIONES: junta(r, "DIMENSION_", " | "), TAREAS_TALLER: tareas, TAREAS_FP_DM: txt(r, "TALLER_FP_FM"),
         COCCION: txt(r, "OQ_COCCION"), IMPLICADOS: implic.join(" → "), TAREAS_TODAS: tareasTodas.join("\n\n"),
         RECORRIDO: ejec.join("\n"),
+        RESULTADO_FINAL: cierre[String(n)]?.res ?? "", CONCLUSION_FP: cierre[String(n)]?.con ?? "",
       });
     }
   }
