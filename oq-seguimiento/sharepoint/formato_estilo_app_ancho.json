@@ -388,7 +388,7 @@
       ]
      },
      {
-      "elmType": "div",
+      "elmType": "a",
       "style": {
        "display": "=if([$PASO_ANTERIOR]=='','none','block')",
        "margin-top": "8px",
@@ -397,7 +397,9 @@
        "border-left": "='4px solid ' + if(indexOf([$PASO_ANTERIOR],'PLO')==0,'#C2185B',if(indexOf([$PASO_ANTERIOR],'OCT1')==0,'#3B6FD8',if(indexOf([$PASO_ANTERIOR],'OCT3')==0 || indexOf([$PASO_ANTERIOR],'FMU')==0,'#8E5CD9',if(indexOf([$PASO_ANTERIOR],'OCT2')==0,'#12A594',if(indexOf([$PASO_ANTERIOR],'EXT')==0,'#E8833A','#061866')))))",
        "border-radius": "6px",
        "font-size": "13px",
-       "color": "#344054"
+       "color": "#344054",
+       "text-decoration": "none",
+       "cursor": "pointer"
       },
       "children": [
        {
@@ -408,13 +410,17 @@
          "color": "=if(indexOf([$PASO_ANTERIOR],'PLO')==0,'#C2185B',if(indexOf([$PASO_ANTERIOR],'OCT1')==0,'#3B6FD8',if(indexOf([$PASO_ANTERIOR],'OCT3')==0 || indexOf([$PASO_ANTERIOR],'FMU')==0,'#8E5CD9',if(indexOf([$PASO_ANTERIOR],'OCT2')==0,'#12A594',if(indexOf([$PASO_ANTERIOR],'EXT')==0,'#E8833A','#061866')))))",
          "margin-bottom": "2px"
         },
-        "txtContent": "PASO ANTERIOR"
+        "txtContent": "PASO ANTERIOR  ↗ ver"
        },
        {
         "elmType": "div",
         "txtContent": "[$PASO_ANTERIOR]"
        }
-      ]
+      ],
+      "attributes": {
+       "href": "=@currentWeb + '/Lists/OQ_Agenda/AllItems.aspx?FilterField1=Title&FilterValue1=' + [$field_1] + '%23' + toString(Number([$field_4])-1)",
+       "title": "Abrir el paso anterior"
+      }
      }
     ]
    },
