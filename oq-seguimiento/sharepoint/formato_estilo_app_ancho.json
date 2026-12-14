@@ -175,10 +175,10 @@
          "display": "=if([$field_18]=='' || [$field_18]=='-' || toLowerCase([$field_18])=='ras','none','inline-block')",
          "margin-right": "8px",
          "margin-top": "4px",
-         "border": "1px solid #12A594",
+         "border": "='1px solid ' + if(indexOf([$field_10],'EXT')>=0 && indexOf([$field_10],'OCT2')<0,'#E8833A','#12A594')",
          "border-radius": "6px",
          "overflow": "hidden",
-         "background-color": "#E6F6F4",
+         "background-color": "=if(indexOf([$field_10],'EXT')>=0 && indexOf([$field_10],'OCT2')<0,'#FDF0E6','#E6F6F4')",
          "vertical-align": "middle",
          "line-height": "20px",
          "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
@@ -188,7 +188,7 @@
           "elmType": "span",
           "style": {
            "display": "inline-block",
-           "background-color": "#12A594",
+           "background-color": "=if(indexOf([$field_10],'EXT')>=0 && indexOf([$field_10],'OCT2')<0,'#E8833A','#12A594')",
            "color": "#FFFFFF",
            "font-size": "10px",
            "font-weight": "700",
@@ -203,7 +203,7 @@
           "elmType": "span",
           "style": {
            "display": "inline-block",
-           "color": "#12A594",
+           "color": "=if(indexOf([$field_10],'EXT')>=0 && indexOf([$field_10],'OCT2')<0,'#E8833A','#12A594')",
            "font-size": "13px",
            "font-weight": "700",
            "padding": "0 9px",
@@ -220,10 +220,10 @@
          "display": "=if([$field_19]=='' || [$field_19]=='-' || toLowerCase([$field_19])=='ras','none','inline-block')",
          "margin-right": "8px",
          "margin-top": "4px",
-         "border": "1px solid #12A594",
+         "border": "='1px solid ' + if(indexOf([$field_10],'EXT')>=0 && indexOf([$field_10],'OCT2')<0,'#E8833A','#12A594')",
          "border-radius": "6px",
          "overflow": "hidden",
-         "background-color": "#E6F6F4",
+         "background-color": "=if(indexOf([$field_10],'EXT')>=0 && indexOf([$field_10],'OCT2')<0,'#FDF0E6','#E6F6F4')",
          "vertical-align": "middle",
          "line-height": "20px",
          "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
@@ -233,7 +233,7 @@
           "elmType": "span",
           "style": {
            "display": "inline-block",
-           "background-color": "#12A594",
+           "background-color": "=if(indexOf([$field_10],'EXT')>=0 && indexOf([$field_10],'OCT2')<0,'#E8833A','#12A594')",
            "color": "#FFFFFF",
            "font-size": "10px",
            "font-weight": "700",
@@ -248,7 +248,7 @@
           "elmType": "span",
           "style": {
            "display": "inline-block",
-           "color": "#12A594",
+           "color": "=if(indexOf([$field_10],'EXT')>=0 && indexOf([$field_10],'OCT2')<0,'#E8833A','#12A594')",
            "font-size": "13px",
            "font-weight": "700",
            "padding": "0 9px",
