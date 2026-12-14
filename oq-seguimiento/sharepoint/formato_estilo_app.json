@@ -135,7 +135,8 @@
          "overflow": "hidden",
          "background-color": "#E8F7F2",
          "vertical-align": "middle",
-         "line-height": "20px"
+         "line-height": "20px",
+         "opacity": "=if(indexOf([$field_10],'OCT1')>=0,'1','0.4')"
         },
         "children": [
          {
@@ -179,7 +180,8 @@
          "overflow": "hidden",
          "background-color": "#FFF1EA",
          "vertical-align": "middle",
-         "line-height": "20px"
+         "line-height": "20px",
+         "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
         },
         "children": [
          {
@@ -223,7 +225,8 @@
          "overflow": "hidden",
          "background-color": "#EDF1FC",
          "vertical-align": "middle",
-         "line-height": "20px"
+         "line-height": "20px",
+         "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
         },
         "children": [
          {
@@ -267,7 +270,8 @@
          "overflow": "hidden",
          "background-color": "#F3ECFC",
          "vertical-align": "middle",
-         "line-height": "20px"
+         "line-height": "20px",
+         "opacity": "=if(indexOf([$field_10],'OCT3')>=0 || indexOf([$field_10],'FMU')>=0,'1','0.4')"
         },
         "children": [
          {

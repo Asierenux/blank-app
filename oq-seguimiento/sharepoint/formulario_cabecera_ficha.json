@@ -127,7 +127,8 @@
           "overflow": "hidden",
           "margin": "0 6px 0 0",
           "font-size": "15px",
-          "line-height": "22px"
+          "line-height": "22px",
+          "opacity": "=if(indexOf([$field_10],'OCT1')>=0,'1','0.4')"
          },
          "children": [
           {
@@ -163,7 +164,8 @@
           "overflow": "hidden",
           "margin": "0 6px 0 0",
           "font-size": "15px",
-          "line-height": "22px"
+          "line-height": "22px",
+          "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
          },
          "children": [
           {
@@ -199,7 +201,8 @@
           "overflow": "hidden",
           "margin": "0 6px 0 0",
           "font-size": "15px",
-          "line-height": "22px"
+          "line-height": "22px",
+          "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
          },
          "children": [
           {
@@ -235,7 +238,8 @@
           "overflow": "hidden",
           "margin": "0 6px 0 0",
           "font-size": "15px",
-          "line-height": "22px"
+          "line-height": "22px",
+          "opacity": "=if(indexOf([$field_10],'OCT3')>=0 || indexOf([$field_10],'FMU')>=0,'1','0.4')"
          },
          "children": [
           {
@@ -627,7 +631,8 @@
         "border": "2px solid #0E7C66",
         "border-radius": "8px",
         "overflow": "hidden",
-        "margin": "0 0 8px 0"
+        "margin": "0 0 8px 0",
+        "opacity": "=if(indexOf([$field_10],'OCT1')>=0,'1','0.4')"
        },
        "children": [
         {
@@ -665,7 +670,8 @@
         "border": "2px solid #C2410C",
         "border-radius": "8px",
         "overflow": "hidden",
-        "margin": "0 0 8px 0"
+        "margin": "0 0 8px 0",
+        "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
        },
        "children": [
         {
@@ -703,7 +709,8 @@
         "border": "2px solid #061866",
         "border-radius": "8px",
         "overflow": "hidden",
-        "margin": "0 0 8px 0"
+        "margin": "0 0 8px 0",
+        "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
        },
        "children": [
         {
@@ -741,7 +748,8 @@
         "border": "2px solid #6A35B8",
         "border-radius": "8px",
         "overflow": "hidden",
-        "margin": "0 0 8px 0"
+        "margin": "0 0 8px 0",
+        "opacity": "=if(indexOf([$field_10],'OCT3')>=0 || indexOf([$field_10],'FMU')>=0,'1','0.4')"
        },
        "children": [
         {

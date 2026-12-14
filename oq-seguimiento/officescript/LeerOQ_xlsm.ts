@@ -376,7 +376,20 @@ function construirAgenda(valores: Celda[][], diasAtras: number, hoySerial: numbe
     }
     const pasos: [string, string][] = [["Preparación", "OQ_PREPARACION"], ["Confección", "OQ_CONFECCION"],
       ["Terminación", "OQ_TERMINACION"], ["Cocción", "OQ_COCCION"]];
-    for (const [nombre, c] of pasos) if (util(txt(r, c))) anade(nombre);
+    // cada paso va con su taller: OCT1 → Preparación · OCT2/EXT → Confección y Terminación · OCT3/FMU → Cocción
+    const TALLER_DE: { [p: string]: string } = { "Preparación": "OCT1", "Confección": "OCT2", "Terminación": "OCT2", "Cocción": "OCT3" };
+    const deTaller: { [t: string]: string[] } = {};
+    for (const [nombre, c] of pasos) {
+      if (!util(txt(r, c))) continue;
+      const tk = TALLER_DE[nombre];
+      let i = implic.findIndex(x => x.indexOf(tk) >= 0 || (tk === "OCT2" && x.indexOf("EXT") >= 0) || (tk === "OCT3" && x.indexOf("FMU") >= 0));
+      if (i < 0) { implic.push(tk); i = implic.length - 1; }
+      (deTaller[implic[i]] = deTaller[implic[i]] || []).push(nombre);
+    }
+    for (let i = 0; i < implic.length; i++) {
+      const ps = deTaller[implic[i]];
+      if (ps) implic[i] = `${implic[i]} (${ps.join(" + ")})`;
+    }
     // --- paso de PLO/FLUX: si tiene tareas y no es ya un taller de ejecución, se añade como paso 0
     //     (prepara/bloquea material antes de la 1ª ejecución) con la fecha de la 1ª ejecución.
     const tareasPlo = txt(r, "TALLER_PLO_FLUX");
