@@ -418,7 +418,7 @@
        }
       ],
       "attributes": {
-       "href": "=@currentWeb + '/Lists/OQ_Agenda/AllItems.aspx?FilterField1=Title&FilterValue1=' + [$field_1] + '%23' + toString(Number([$field_4])-1)",
+       "href": "=@currentWeb + '/Lists/OQ_Agenda/AllItems.aspx?' + if(Number([$field_4])>0, 'FilterField1=Title&FilterValue1=' + [$field_1] + '%23' + toString(Number([$field_4])-1), 'FilterField1=field_1&FilterValue1=' + [$field_1])",
        "title": "Abrir el paso anterior"
       }
      }
