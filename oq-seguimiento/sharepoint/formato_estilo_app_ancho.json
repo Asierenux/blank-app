@@ -393,8 +393,8 @@
        "display": "=if([$PASO_ANTERIOR]=='','none','block')",
        "margin-top": "8px",
        "padding": "7px 12px",
-       "background-color": "#F5F8FF",
-       "border-left": "4px solid #061866",
+       "background-color": "=if(indexOf([$PASO_ANTERIOR],'PLO')==0,'#FCE8F0',if(indexOf([$PASO_ANTERIOR],'OCT1')==0,'#EAF0FC',if(indexOf([$PASO_ANTERIOR],'OCT3')==0 || indexOf([$PASO_ANTERIOR],'FMU')==0,'#F3ECFC',if(indexOf([$PASO_ANTERIOR],'OCT2')==0,'#E6F6F4',if(indexOf([$PASO_ANTERIOR],'EXT')==0,'#FDF0E6','#F5F8FF')))))",
+       "border-left": "='4px solid ' + if(indexOf([$PASO_ANTERIOR],'PLO')==0,'#C2185B',if(indexOf([$PASO_ANTERIOR],'OCT1')==0,'#3B6FD8',if(indexOf([$PASO_ANTERIOR],'OCT3')==0 || indexOf([$PASO_ANTERIOR],'FMU')==0,'#8E5CD9',if(indexOf([$PASO_ANTERIOR],'OCT2')==0,'#12A594',if(indexOf([$PASO_ANTERIOR],'EXT')==0,'#E8833A','#061866')))))",
        "border-radius": "6px",
        "font-size": "13px",
        "color": "#344054"
@@ -405,7 +405,7 @@
         "style": {
          "font-size": "11px",
          "font-weight": "700",
-         "color": "#061866",
+         "color": "=if(indexOf([$PASO_ANTERIOR],'PLO')==0,'#C2185B',if(indexOf([$PASO_ANTERIOR],'OCT1')==0,'#3B6FD8',if(indexOf([$PASO_ANTERIOR],'OCT3')==0 || indexOf([$PASO_ANTERIOR],'FMU')==0,'#8E5CD9',if(indexOf([$PASO_ANTERIOR],'OCT2')==0,'#12A594',if(indexOf([$PASO_ANTERIOR],'EXT')==0,'#E8833A','#061866')))))",
          "margin-bottom": "2px"
         },
         "txtContent": "PASO ANTERIOR"
