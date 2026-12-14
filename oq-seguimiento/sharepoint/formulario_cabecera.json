@@ -117,8 +117,7 @@
                 "overflow": "hidden",
                 "margin": "0 6px 0 0",
                 "font-size": "15px",
-                "line-height": "22px",
-                "opacity": "=if(indexOf([$field_10],'OCT1')>=0,'1','0.4')"
+                "line-height": "22px"
               },
               "children": [
                 {
@@ -154,8 +153,7 @@
                 "overflow": "hidden",
                 "margin": "0 6px 0 0",
                 "font-size": "15px",
-                "line-height": "22px",
-                "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
+                "line-height": "22px"
               },
               "children": [
                 {
@@ -191,8 +189,7 @@
                 "overflow": "hidden",
                 "margin": "0 6px 0 0",
                 "font-size": "15px",
-                "line-height": "22px",
-                "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
+                "line-height": "22px"
               },
               "children": [
                 {
@@ -228,8 +225,7 @@
                 "overflow": "hidden",
                 "margin": "0 6px 0 0",
                 "font-size": "15px",
-                "line-height": "22px",
-                "opacity": "=if(indexOf([$field_10],'OCT3')>=0 || indexOf([$field_10],'FMU')>=0,'1','0.4')"
+                "line-height": "22px"
               },
               "children": [
                 {
