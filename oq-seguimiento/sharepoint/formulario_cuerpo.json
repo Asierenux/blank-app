@@ -41,7 +41,9 @@
     "Solicitante",
     "PASOS",
     "IMPLICADOS",
-    "RECORRIDO"
+    "RECORRIDO",
+    "RESULTADO_FINAL",
+    "CONCLUSION_FP"
    ]
   }
  ]
