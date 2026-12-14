@@ -15,6 +15,27 @@
   },
   "children": [
     {
+      "elmType": "a",
+      "attributes": {
+        "href": "=@currentWeb + '/Lists/OQ_Agenda'",
+        "title": "Volver a la agenda (vista predeterminada)"
+      },
+      "style": {
+        "align-self": "flex-end",
+        "margin-bottom": "-26px",
+        "background-color": "#FCE500",
+        "color": "#061866",
+        "font-weight": "700",
+        "font-size": "13px",
+        "padding": "4px 12px",
+        "border-radius": "14px",
+        "text-decoration": "none",
+        "cursor": "pointer",
+        "z-index": "1"
+      },
+      "txtContent": "← Volver a la agenda"
+    },
+    {
       "elmType": "div",
       "style": {
         "display": "flex",
