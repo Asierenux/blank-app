@@ -410,7 +410,7 @@
          "color": "=if(indexOf([$PASO_ANTERIOR],'PLO')==0,'#C2185B',if(indexOf([$PASO_ANTERIOR],'OCT1')==0,'#3B6FD8',if(indexOf([$PASO_ANTERIOR],'OCT3')==0 || indexOf([$PASO_ANTERIOR],'FMU')==0,'#8E5CD9',if(indexOf([$PASO_ANTERIOR],'OCT2')==0,'#12A594',if(indexOf([$PASO_ANTERIOR],'EXT')==0,'#E8833A','#061866')))))",
          "margin-bottom": "2px"
         },
-        "txtContent": "PASO ANTERIOR  ↗ ver"
+        "txtContent": "PASO ANTERIOR  ↗ ver todos los pasos"
        },
        {
         "elmType": "div",
@@ -418,7 +418,7 @@
        }
       ],
       "attributes": {
-       "href": "=@currentWeb + '/Lists/OQ_Agenda/AllItems.aspx?' + if(Number([$field_4])>0, 'FilterField1=Title&FilterValue1=' + [$field_1] + '%23' + toString(Number([$field_4])-1), 'FilterField1=field_1&FilterValue1=' + [$field_1])",
+       "href": "=@currentWeb + '/Lists/OQ_Agenda/AllItems.aspx?FilterField1=field_1&FilterValue1=' + [$field_1]",
        "title": "Abrir el paso anterior"
       }
      }
