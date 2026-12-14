@@ -112,7 +112,7 @@
               "elmType": "div",
               "style": {
                 "display": "=if([$field_17]=='' || [$field_17]=='-' || toLowerCase([$field_17])=='ras','none','inline-flex')",
-                "border": "1px solid #0E7C66",
+                "border": "1px solid #3B6FD8",
                 "border-radius": "4px",
                 "overflow": "hidden",
                 "margin": "0 6px 0 0",
@@ -125,7 +125,7 @@
                   "elmType": "span",
                   "txtContent": "PREPARACIÓN",
                   "style": {
-                    "background-color": "#0E7C66",
+                    "background-color": "#3B6FD8",
                     "color": "#FFFFFF",
                     "font-weight": "700",
                     "padding": "2px 10px",
@@ -137,8 +137,8 @@
                   "elmType": "span",
                   "txtContent": "[$field_17]",
                   "style": {
-                    "background-color": "#E8F7F2",
-                    "color": "#0E7C66",
+                    "background-color": "#EAF0FC",
+                    "color": "#3B6FD8",
                     "font-weight": "700",
                     "padding": "2px 10px"
                   }
@@ -149,7 +149,7 @@
               "elmType": "div",
               "style": {
                 "display": "=if([$field_18]=='' || [$field_18]=='-' || toLowerCase([$field_18])=='ras','none','inline-flex')",
-                "border": "1px solid #C2410C",
+                "border": "1px solid #12A594",
                 "border-radius": "4px",
                 "overflow": "hidden",
                 "margin": "0 6px 0 0",
@@ -162,7 +162,7 @@
                   "elmType": "span",
                   "txtContent": "CONFECCIÓN",
                   "style": {
-                    "background-color": "#C2410C",
+                    "background-color": "#12A594",
                     "color": "#FFFFFF",
                     "font-weight": "700",
                     "padding": "2px 10px",
@@ -174,8 +174,8 @@
                   "elmType": "span",
                   "txtContent": "[$field_18]",
                   "style": {
-                    "background-color": "#FFF1EA",
-                    "color": "#C2410C",
+                    "background-color": "#E6F6F4",
+                    "color": "#12A594",
                     "font-weight": "700",
                     "padding": "2px 10px"
                   }
@@ -186,7 +186,7 @@
               "elmType": "div",
               "style": {
                 "display": "=if([$field_19]=='' || [$field_19]=='-' || toLowerCase([$field_19])=='ras','none','inline-flex')",
-                "border": "1px solid #061866",
+                "border": "1px solid #12A594",
                 "border-radius": "4px",
                 "overflow": "hidden",
                 "margin": "0 6px 0 0",
@@ -199,7 +199,7 @@
                   "elmType": "span",
                   "txtContent": "TERMINACIÓN",
                   "style": {
-                    "background-color": "#061866",
+                    "background-color": "#12A594",
                     "color": "#FFFFFF",
                     "font-weight": "700",
                     "padding": "2px 10px",
@@ -211,8 +211,8 @@
                   "elmType": "span",
                   "txtContent": "[$field_19]",
                   "style": {
-                    "background-color": "#EDF1FC",
-                    "color": "#061866",
+                    "background-color": "#E6F6F4",
+                    "color": "#12A594",
                     "font-weight": "700",
                     "padding": "2px 10px"
                   }
@@ -223,7 +223,7 @@
               "elmType": "div",
               "style": {
                 "display": "=if([$COCCION]=='' || [$COCCION]=='-' || toLowerCase([$COCCION])=='ras','none','inline-flex')",
-                "border": "1px solid #6A35B8",
+                "border": "1px solid #8E5CD9",
                 "border-radius": "4px",
                 "overflow": "hidden",
                 "margin": "0 6px 0 0",
@@ -236,7 +236,7 @@
                   "elmType": "span",
                   "txtContent": "COCCIÓN",
                   "style": {
-                    "background-color": "#6A35B8",
+                    "background-color": "#8E5CD9",
                     "color": "#FFFFFF",
                     "font-weight": "700",
                     "padding": "2px 10px",
@@ -249,7 +249,7 @@
                   "txtContent": "[$COCCION]",
                   "style": {
                     "background-color": "#F3ECFC",
-                    "color": "#6A35B8",
+                    "color": "#8E5CD9",
                     "font-weight": "700",
                     "padding": "2px 10px"
                   }
