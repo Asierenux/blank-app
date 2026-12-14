@@ -443,11 +443,15 @@
          "color": "=if(indexOf([$PASO_ANTERIOR],'PLO')==0,'#C2185B',if(indexOf([$PASO_ANTERIOR],'OCT1')==0,'#3B6FD8',if(indexOf([$PASO_ANTERIOR],'OCT3')==0 || indexOf([$PASO_ANTERIOR],'FMU')==0,'#8E5CD9',if(indexOf([$PASO_ANTERIOR],'OCT2')==0,'#12A594',if(indexOf([$PASO_ANTERIOR],'EXT')==0,'#E8833A','#061866')))))",
          "margin-bottom": "2px"
         },
-        "txtContent": "PASO ANTERIOR  ↗ abrir"
+        "txtContent": "PASOS ANTERIORES  ↗ abrir el último"
        },
        {
         "elmType": "div",
-        "txtContent": "[$PASO_ANTERIOR]"
+        "txtContent": "[$PASO_ANTERIOR]",
+        "style": {
+         "white-space": "pre-wrap",
+         "line-height": "1.45"
+        }
        }
       ],
       "attributes": {
