@@ -269,6 +269,77 @@
        ]
       }
      ]
+    },
+    {
+     "elmType": "div",
+     "style": {
+      "display": "=if([$IMPLICADOS]=='' && [$RECORRIDO]=='','none','flex')",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "gap": "6px 18px",
+      "width": "100%",
+      "margin-top": "10px",
+      "padding-top": "8px",
+      "border-top": "1px solid rgba(255,255,255,0.25)",
+      "box-sizing": "border-box",
+      "font-size": "13px",
+      "color": "#FFFFFF"
+     },
+     "children": [
+      {
+       "elmType": "div",
+       "style": {
+        "display": "=if([$IMPLICADOS]=='','none','block')"
+       },
+       "children": [
+        {
+         "elmType": "span",
+         "style": {
+          "font-size": "11px",
+          "font-weight": "700",
+          "letter-spacing": "0.8px",
+          "color": "#AEBBE6",
+          "margin-right": "6px"
+         },
+         "txtContent": "IMPLICADOS"
+        },
+        {
+         "elmType": "span",
+         "style": {
+          "font-weight": "700",
+          "color": "#FFFF1A"
+         },
+         "txtContent": "[$IMPLICADOS]"
+        }
+       ]
+      },
+      {
+       "elmType": "div",
+       "style": {
+        "display": "=if([$RECORRIDO]=='','none','block')"
+       },
+       "children": [
+        {
+         "elmType": "span",
+         "style": {
+          "font-size": "11px",
+          "font-weight": "700",
+          "letter-spacing": "0.8px",
+          "color": "#AEBBE6",
+          "margin-right": "6px"
+         },
+         "txtContent": "RECORRIDO"
+        },
+        {
+         "elmType": "span",
+         "style": {
+          "color": "#FFFFFF"
+         },
+         "txtContent": "=replaceAll([$RECORRIDO],'\n','  ▸  ')"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -339,7 +410,7 @@
          "elmType": "div",
          "style": {
           "margin-right": "14px",
-          "display": "=if([$field_28]=='','none','block')"
+          "display": "=if(Number([$field_28])==0,'none','block')"
          },
          "txtContent": "='Fecha: ' + toLocaleDateString([$field_28])"
         },
