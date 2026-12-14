@@ -127,8 +127,7 @@
           "overflow": "hidden",
           "margin": "0 6px 0 0",
           "font-size": "15px",
-          "line-height": "22px",
-          "opacity": "=if(indexOf([$field_10],'OCT1')>=0,'1','0.4')"
+          "line-height": "22px"
          },
          "children": [
           {
@@ -164,8 +163,7 @@
           "overflow": "hidden",
           "margin": "0 6px 0 0",
           "font-size": "15px",
-          "line-height": "22px",
-          "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
+          "line-height": "22px"
          },
          "children": [
           {
@@ -201,8 +199,7 @@
           "overflow": "hidden",
           "margin": "0 6px 0 0",
           "font-size": "15px",
-          "line-height": "22px",
-          "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
+          "line-height": "22px"
          },
          "children": [
           {
@@ -238,8 +235,7 @@
           "overflow": "hidden",
           "margin": "0 6px 0 0",
           "font-size": "15px",
-          "line-height": "22px",
-          "opacity": "=if(indexOf([$field_10],'OCT3')>=0 || indexOf([$field_10],'FMU')>=0,'1','0.4')"
+          "line-height": "22px"
          },
          "children": [
           {
@@ -410,7 +406,7 @@
          "elmType": "div",
          "style": {
           "margin-right": "14px",
-          "display": "=if(Number([$field_28])==0,'none','block')"
+          "display": "=if(toString([$field_28])=='' || toLocaleDateString([$field_28])=='Invalid Date','none','block')"
          },
          "txtContent": "='Fecha: ' + toLocaleDateString([$field_28])"
         },
@@ -702,8 +698,7 @@
         "border": "2px solid #3B6FD8",
         "border-radius": "8px",
         "overflow": "hidden",
-        "margin": "0 0 8px 0",
-        "opacity": "=if(indexOf([$field_10],'OCT1')>=0,'1','0.4')"
+        "margin": "0 0 8px 0"
        },
        "children": [
         {
@@ -741,8 +736,7 @@
         "border": "='2px solid ' + if(indexOf([$field_10],'EXT')>=0 && indexOf([$field_10],'OCT2')<0,'#E8833A','#12A594')",
         "border-radius": "8px",
         "overflow": "hidden",
-        "margin": "0 0 8px 0",
-        "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
+        "margin": "0 0 8px 0"
        },
        "children": [
         {
@@ -780,8 +774,7 @@
         "border": "='2px solid ' + if(indexOf([$field_10],'EXT')>=0 && indexOf([$field_10],'OCT2')<0,'#E8833A','#12A594')",
         "border-radius": "8px",
         "overflow": "hidden",
-        "margin": "0 0 8px 0",
-        "opacity": "=if(indexOf([$field_10],'OCT2')>=0 || indexOf([$field_10],'EXT')>=0,'1','0.4')"
+        "margin": "0 0 8px 0"
        },
        "children": [
         {
@@ -819,8 +812,7 @@
         "border": "2px solid #8E5CD9",
         "border-radius": "8px",
         "overflow": "hidden",
-        "margin": "0 0 8px 0",
-        "opacity": "=if(indexOf([$field_10],'OCT3')>=0 || indexOf([$field_10],'FMU')>=0,'1','0.4')"
+        "margin": "0 0 8px 0"
        },
        "children": [
         {
