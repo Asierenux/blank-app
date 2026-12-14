@@ -390,6 +390,10 @@ function construirAgenda(valores: Celda[][], diasAtras: number, hoySerial: numbe
       const ps = deTaller[implic[i]];
       if (ps) implic[i] = `${implic[i]} (${ps.join(" + ")})`;
     }
+    // orden del proceso: PLO → OCT1 → OCT2 → EXT → OCT3/FMU → OVE → GQA → FP/DM
+    const ORDEN_PROC = ["PLO", "OCT1", "OCT2", "EXT", "OCT3", "FMU", "OVE", "GQA", "FP"];
+    const rango = (x: string): number => { const i = ORDEN_PROC.findIndex(k => x.indexOf(k) === 0); return i < 0 ? 99 : i; };
+    implic.sort((a, b) => rango(a) - rango(b));
     // --- paso de PLO/FLUX: si tiene tareas y no es ya un taller de ejecución, se añade como paso 0
     //     (prepara/bloquea material antes de la 1ª ejecución) con la fecha de la 1ª ejecución.
     const tareasPlo = txt(r, "TALLER_PLO_FLUX");
@@ -423,7 +427,7 @@ function construirAgenda(valores: Celda[][], diasAtras: number, hoySerial: numbe
         CONFECCION: txt(r, "OQ_CONFECCION"), TERMINACION: txt(r, "OQ_TERMINACION"),
         CODIGOS: junta(r, "CODIGO_", ", "), CBLS: junta(r, "CBL_", ", ").toUpperCase(),
         DIMENSIONES: junta(r, "DIMENSION_", " | "), TAREAS_TALLER: tareas, TAREAS_FP_DM: txt(r, "TALLER_FP_FM"),
-        COCCION: txt(r, "OQ_COCCION"), IMPLICADOS: implic.join(" · "), TAREAS_TODAS: tareasTodas.join("\n\n"),
+        COCCION: txt(r, "OQ_COCCION"), IMPLICADOS: implic.join(" → "), TAREAS_TODAS: tareasTodas.join("\n\n"),
         RECORRIDO: ejec.join("\n"),
       });
     }
